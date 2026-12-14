@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.webp"><title>Gorduchinhos • Camada por camada</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="vendor/gsap.js" defer></script>
+<script src="vendor/ScrollTrigger.js" defer></script>
+<script type="module" src="app.js"></script>
+<link rel="stylesheet" href="shop.css"><link rel="stylesheet" href="panels.css"><script type="module" src="shop.js"></script><main id="inicio">
+<section aria-label="Montagem do Gorduchinhos">
+
+<div class="film">
+<picture><source media="(max-width:800px)" srcset="mobile/000.webp"><img src="desktop/000.webp" alt="Montagem do sanduíche com carne, queijo, ovo e bacon"></picture>
+<canvas aria-hidden="true"></canvas>
+</div>
+<article>
+<div><small>A base</small><h1>Começa<br><em>no pão.</em></h1></div>
+<div><small>A salada</small><h1>Tomate<br><em>e milho.</em></h1></div>
+<div><small>Na chapa</small><h1>Entra<br><em>a carne.</em></h1></div>
+<div><small>Por cima</small><h1>Ovo no<br><em>ponto.</em></h1></div>
+<div><small>Em dobro</small><h1>Dupla de<br><em>bacon.</em></h1></div>
+<div><small>O arremate</small><h1>Pão com<br><em>gergelim.</em></h1></div>
+</article>
+<p class="end">Abre <em>a boca.</em></p>
+<footer><button>Role para montar</button><span class="chapter">Camada por camada</span><strong>01 / 06</strong></footer>
+</section>
+</main>
+<nav class="dock" aria-label="Pedidos">
+<a class="logo" href="#inicio"><img src="logo.webp" alt="Gorduchinhos"></a>
+<a href="#vitrine">Vitrine</a><a class="barcalink" href="#barca">Barca</a><a href="#cardapio">Cardápio <span>rápido</span></a>
+<button data-cart><svg width="20" height="23" viewBox="0 0 22 25" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7H19L21 23H1Z M7 10V6a4 4 0 0 1 8 0v4"/></svg>Sacola <b class="count">0</b></button></nav>
+<div id="vitrine" class="shop">
+<div class="kicker">A vitrine</div>
+<div class="stage" tabindex="0" role="region" aria-label="Vitrine de sanduíches. Use as setas para navegar.">
+<div class="light"></div><div class="giant" aria-hidden="true"></div>
+<div class="track"></div>
+<div class="particles" aria-hidden="true"></div>
+<button class="arrow prev" aria-label="Sanduíche anterior">←</button><button class="arrow next" aria-label="Próximo sanduíche">→</button>
+</div>
+<div class="counter"><div class="summary" aria-live="polite"><div class="position"></div><h2></h2><p></p></div>
+<div class="purchase"><label class="variant">Carne<select id="protein" aria-label="Tipo de carne"></select></label><button class="cta" id="custom">Personalizar</button></div>
+</div><div class="jump"><a href="#barca">Barca</a><a href="#acompanhamentos">Batatas</a><a href="#bebidas">Bebidas</a><a href="#sobremesas">Sobremesas</a></div><p class="caption">Imagens ilustrativas</p>
+</div>
+<div class="combo torn" id="barca"><img src="food/barca.webp" alt="Barca com dois lanches e duas porções de batata"><div class="comboCopy"><div class="kicker">Para dividir</div><h2>Barca</h2><p id="comboDesc"></p><button class="cta" id="comboBuy"></button><div class="garnish" aria-hidden="true"></div></div></div>
+<div class="torn feature" id="acompanhamentos"></div><div class="torn feature" id="bebidas"></div><div class="torn feature" id="sobremesas"></div><div id="cardapio" class="torn"><div class="directory"><div class="kicker">Pedido rápido</div><h2>Cardápio</h2>
+<div class="filters" role="group" aria-label="Categorias"></div></div><div id="items"></div></div>
+<div class="contact"><div class="signature">Gorduchinhos<span>.</span></div><div><h3>Entrega ou retirada</h3><p>Confirme o endereço de retirada, os horários e a taxa de entrega com a equipe.</p><a class="location" target="_blank" rel="noopener">Falar com a loja ↗</a></div><a href="#inicio">Voltar ao início ↑</a></div>
+<dialog id="drawer" aria-labelledby="drawerTitle"><div class="top"><h2 id="drawerTitle"></h2><button aria-label="Fechar" id="close">×</button></div><div id="content"></div></dialog>
+<script type="module" src="motion.js"></script>
+</html>
+
+

@@ -1,0 +1,144 @@
+﻿import {compileTimeline} from './timeline.mjs'
+const {count}=await fetch('manifest.json').then(r=>r.json())
+const starts=[0,.10,.24,.35,.58,.79]
+const frames=[0,8,27,37,96,140,191]
+const sample=compileTimeline(starts,count)
+const $=s=>document.querySelector(s)
+const canvas=$('canvas'), ctx=canvas.getContext('2d',{alpha:false})
+const panels=[...document.querySelectorAll('article div')]
+const button=$('footer>button'), stage=$('section')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const clamp=gsap.utils.clamp(0,1)
+const smooth=x=>x*x*(3-2*x)
+panels.forEach((panel,i)=>{
+ panel.querySelector('small').dataset.num=String(i+1).padStart(2,'0')
+})
+let lastScene=-1,lastLabel
+function compose({p,scene,local,finish}){
+ if(lastScene!==scene){
+  panels.forEach((panel,i)=>{
+   panel.style.visibility=i===scene?'visible':'hidden'
+
+  })
+  $('strong').textContent='0'+(scene+1)+' / 06'
+  lastScene=scene
+ }
+ const label=p===1?'Escolher lanche':p===0?'Role para montar':scene===5?'Ver o final':'Próxima camada'
+ if(lastLabel!==label){
+  button.textContent=label
+  
+  lastLabel=label
+ }
+ const enter=scene?smooth(clamp(local/.19)):1
+ const leave=scene===5?0:smooth(clamp((local-.81)/.19))
+ const style=panels[scene].style
+ style.opacity=reduced?1:.1+.9*(enter-leave)
+ style.filter=reduced?'none':'blur('+((1-enter+leave)*3)+'px)'
+ style.transform='translateY('+((1-enter-leave)*38)+'px)'
+ stage.style.setProperty('--finish',reduced?Math.round(finish):finish)
+
+}
+const cache=new Map(),pending=new Map(),failed=new Set()
+let mode,target=-1,direction=1,queue=[],raf,state,drawn=-1
+function invalidate(){
+ if(!ticking&&!raf)raf=requestAnimationFrame(paint)
+}
+function paint(){
+ raf=0
+ const bitmap=cache.get(target)
+ if(!bitmap)return
+ if(canvas.width!==bitmap.width){
+  canvas.width=bitmap.width
+  canvas.height=bitmap.height
+  drawn=-1
+ }
+ if(drawn!==target){
+  ctx.drawImage(bitmap,0,0)
+  canvas.dataset.frame=drawn=target
+  $('picture').hidden=true
+ }
+ compose(state)
+}
+function pump(){
+ while(queue.length&&pending.size<4&&!document.hidden){
+  const index=queue.shift()
+  if(cache.has(index)||pending.has(index)||failed.has(index))continue
+  const controller=new AbortController()
+  pending.set(index,controller)
+  fetch(mode+'/'+String(index).padStart(3,'0')+'.webp',{signal:controller.signal})
+   .then(r=>{if(!r.ok)throw Error(r.status);return r.blob()})
+   .then(blob=>createImageBitmap(blob))
+   .then(bitmap=>{
+    if(controller.signal.aborted){bitmap.close();return}
+    cache.set(index,bitmap)
+    if(index===target)invalidate()
+   }).catch(()=>{if(!controller.signal.aborted)failed.add(index)})
+   .finally(()=>{if(pending.get(index)===controller)pending.delete(index);pump()})
+ }
+}
+function present(p,force=false){
+ if(document.hidden)return
+ const {scene,local}=sample(Math.min(1,p/.93))
+ const frame=frames[scene]+Math.min(frames[scene+1]-frames[scene]-1,Math.floor(local*(frames[scene+1]-frames[scene])))
+ const next=p>=.93?191:frame
+ state={p,scene,local,finish:smooth(clamp((p-.93)/.07))}
+ invalidate()
+ const variant=innerWidth<=800?'mobile':'desktop'
+ if(!force&&next===target&&variant===mode)return
+ if(next!==target)direction=next>target?1:-1
+ target=next
+ const wanted=new Set([target])
+ for(let n=1;n<=(variant==='mobile'?10:12);n++){
+  for(const i of [target+n*direction,target-n*direction]){
+   if(i>=0&&i<count&&(n<=6||i===target+n*direction))wanted.add(i)
+  }
+ }
+ for(const [i,b] of cache)if(mode!==variant||!wanted.has(i)){b.close();cache.delete(i)}
+ for(const [i,c] of pending)if(mode!==variant||!wanted.has(i)){c.abort();pending.delete(i)}
+ if(mode!==variant)failed.clear()
+ mode=variant
+ queue=[...wanted]
+ pump()
+}
+gsap.registerPlugin(ScrollTrigger)
+const clock={p:0}
+let goal=0, ticking=false
+function step(time,ms){
+ const delta=goal-clock.p
+ clock.p=reduced||Math.abs(delta)<.00015?goal:clock.p+delta*(1-Math.exp(-ms/85))
+ present(clock.p)
+ paint()
+ if(clock.p===goal){
+  gsap.ticker.remove(step)
+  ticking=false
+ }
+}
+function follow(t){
+ goal=t.progress
+ if(!ticking){
+  ticking=true
+  gsap.ticker.add(step)
+ }
+}
+const trigger=ScrollTrigger.create({trigger:'main',start:'top top',end:'bottom bottom',
+ onUpdate:follow,onRefresh:t=>{follow(t);present(clock.p,true)}})
+function jump(t){scrollTo(0,Math.ceil(t*.93*trigger.end))}
+button.onclick=()=>{
+ if(clock.p===1)document.querySelector('#vitrine').scrollIntoView()
+ else if(state.scene===5)scrollTo(0,trigger.end)
+ else jump(starts[state.scene+1]+.035)
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  queue=[]
+  pending.forEach(c=>c.abort());pending.clear()
+  cache.forEach(b=>b.close());cache.clear()
+ }else present(clock.p,true)
+})
+window.addEventListener('online',()=>{failed.clear();present(clock.p,true)})
+clock.p=goal=trigger.progress;present(clock.p,true)
+
+
+
+
+

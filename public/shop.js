@@ -1,0 +1,237 @@
+import {startPanels} from './panels.js'
+﻿import {menu,meats,extras,groups,money,amount,total,contact} from './menu.js'
+const $=s=>document.querySelector(s)
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+const wrap=gsap.utils.wrap(0,12)
+const stage=$('.stage'),protein=$('#protein')
+const opts=values=>values.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')
+protein.innerHTML=opts(meats)
+let index=3,locked=false
+const slides=Array.from({length:5},(_,i)=>{
+ const img=new Image()
+ img.alt=''
+ img.draggable=false
+ img.dataset.place=i-2
+ $('.track').append(img)
+ return img
+})
+function pose(k){
+ return {xPercent:-50+k*stage.clientWidth*46/slides[0].offsetWidth,yPercent:-50,
+ scale:k===0?1:.69,rotationY:k*-32,rotation:k*6,zIndex:5-Math.abs(k),opacity:k===0?1:Math.abs(k)===1?.55:0}
+}
+function position(){
+ slides.forEach(img=>{
+  const k=+img.dataset.place
+  img.src='food/s'+wrap(index+k)+'.webp'
+  gsap.set(img,pose(k))
+ })
+}
+function price(){
+ const p=menu[index]
+ $('#custom').textContent='Personalizar · '+money(p.prices[protein.value]??p.prices[0])
+}
+function display(){
+ const p=menu[index], title=$('.giant')
+ title.textContent=p.name
+ title.style.fontSize='160px'
+ title.style.fontSize=Math.min(stage.clientWidth*.245,160*stage.clientWidth*.95/title.scrollWidth,stage.clientHeight*.63)+'px'
+ $('.summary h2').textContent=p.name
+ $('.position').textContent=String(index+1).padStart(2,'0')+'   /   12'
+ $('.summary p').textContent=p.desc
+ $('.variant').hidden=!p.options
+ price()
+}
+const motion=gsap.timeline({paused:true,repeat:-1,yoyo:true})
+;['milho','batata','milho-2','batata-2','milho','batata'].forEach((name,i)=>{
+ const img=new Image()
+ img.src='food/'+name+'-float.webp'
+ $('.particles').append(img)
+ motion.to(img,{y:i%2?14:-18,rotation:(i%2?-1:1)*34,ease:'sine.inOut',duration:2.4+i*.22},0)
+})
+new IntersectionObserver(([entry])=>motion.paused(reduced||!entry.isIntersecting)).observe(stage)
+function move(dir){
+ if(locked)return
+ locked=true
+ index=wrap(index+dir)
+ const done=()=>{position();locked=false}
+ if(reduced){
+  slides.forEach(img=>img.dataset.place=gsap.utils.wrap(-2,3,+img.dataset.place-dir))
+  display();done();return
+ }
+ const tl=gsap.timeline({onComplete:done,defaults:{duration:.71,ease:'power3.inOut'}})
+ slides.forEach(img=>{
+  const k=+img.dataset.place-dir
+  img.dataset.place=gsap.utils.wrap(-2,3,k)
+  tl.to(img,pose(k),0)
+ })
+ tl.fromTo('.giant',{xPercent:dir*12,opacity:0},{xPercent:0,opacity:1},0)
+ .fromTo('#custom',{y:6,opacity:.7},{y:0,opacity:1,duration:.35},.1)
+ .fromTo('.summary',{y:15,opacity:0},{y:0,opacity:1,duration:.42},.09)
+ .to('.light',{xPercent:index%2?8:-8,opacity:.68+index%4*.1},0)
+ .fromTo('.particles',{xPercent:dir*5},{xPercent:0},0)
+ display()
+}
+$('.prev').onclick=()=>move(-1)
+$('.next').onclick=()=>move(1)
+stage.onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+}
+let start=null
+stage.onpointerdown=e=>{
+ if(e.target.closest('button')||!e.isPrimary)return
+ start=[e.clientX,e.clientY]
+ stage.setPointerCapture(e.pointerId)
+}
+stage.onpointercancel=()=>start=null
+stage.onpointerup=e=>{
+ if(!start)return
+ const dx=e.clientX-start[0],dy=e.clientY-start[1]
+ start=null
+ if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1)
+ else if(Math.abs(dx)<8){
+  const x=(e.clientX-stage.getBoundingClientRect().left)/stage.clientWidth
+  if(x<.2||x>.8)move(x<.2?-1:1)
+  else customize(index,menu[index].options?+protein.value:0)
+ }
+}
+protein.onchange=price
+$('#custom').onclick=()=>customize(index,menu[index].options?+protein.value:0)
+window.addEventListener('resize',()=>{if(!locked){position();display()}})
+position();display()
+$('#comboDesc').textContent=menu[12].desc
+$('#comboBuy').textContent='Pedir barca · '+money(menu[12].prices[0])
+$('#comboBuy').onclick=()=>quickAdd(12)
+
+
+$('.location').href=contact+encodeURIComponent('Olá! Qual o endereço para retirada e o horário de atendimento?')
+groups.forEach((name,i)=>{
+ const b=document.createElement('button')
+ b.textContent=name
+ b.onclick=()=>{category(i); document.querySelector('#cardapio').scrollIntoView({block:'start'})}
+ $('.filters').append(b)
+})
+const imageOf=p=>p.id<12?'food/s'+p.id+'.webp':p.img
+function category(group){
+ Array.from($('.filters').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===group))
+ $('#items').replaceChildren()
+ menu.filter(p=>p.group===group).forEach(p=>{
+  const row=document.createElement('button')
+  row.className='row'
+  row.style.setProperty('--i',p.id%8)
+  row.dataset.product=p.id
+  row.innerHTML='<img loading="lazy" alt="" src="'+imageOf(p)+'"><span><b>'+p.name+'</b><span>'+p.desc+'</span></span><b>'+(p.prices[0]?(p.prices.length>1?'<small>A partir de</small>':'')+money(p.prices[0]):'Consultar')+'</b><i>+</i>'
+  row.onclick=()=>customize(p.id)
+  $('#items').append(row)
+ })
+}
+category(0)
+
+const drawer=$('#drawer'), content=$('#content')
+const key='gorduchinhos-cart-v1'
+let cart=[]
+try{
+ const saved=JSON.parse(localStorage.getItem(key))
+ if(Array.isArray(saved)&&saved.every(l=>Number.isInteger(l.qty)&&l.qty>0&&menu[l.id]&&(Number.isFinite(amount(l))||menu[l.id].group===5)))cart=saved
+}catch{}
+const cost=l=>amount(l)===null?'A consultar':money(amount(l))
+const pendingPrice=()=>cart.some(l=>amount(l)===null)
+const subtotal=()=>cart.some(l=>amount(l)!==null)?money(total(cart)):'A consultar'
+const notice=()=>pendingPrice()?'<p class="quote">Sobremesas sob consulta. A loja confirma a disponibilidade e o preço pelo WhatsApp. O subtotal inclui apenas os itens com preço informado.</p>':''
+function quickAdd(id,option=0){
+ cart.push({id,option,qty:1,adds:[],note:''})
+ persist();basket()
+}
+function persist(){
+ $('.count').textContent=cart.reduce((s,l)=>s+l.qty,0)
+ try{localStorage.setItem(key,JSON.stringify(cart))}catch{}
+}
+persist()
+function open(title,html){
+ $('#drawerTitle').textContent=title
+ content.innerHTML=html
+ if(!drawer.open)drawer.showModal()
+
+ drawer.scrollTop=0
+ if(!reduced)gsap.fromTo(content,{opacity:0,y:14},{opacity:1,y:0,overwrite:true,duration:.32})
+}
+$('#close').onclick=()=>drawer.close()
+drawer.onclick=e=>{if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left)drawer.close()}
+$('[data-cart]').onclick=basket
+const stepper=qty=>'<div class="step"><button type="button" aria-label="Diminuir">−</button><b>'+qty+'</b><button type="button" aria-label="Aumentar">+</button></div>'
+function bindStep(node,line,update){
+ node.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+  line.qty=Math.max(1,Math.min(99,line.qty+(i?1:-1)))
+  node.querySelector('b').textContent=line.qty;update()
+ })
+}
+function customize(id,option=0){
+ const p=menu[id],line={id,option,qty:1,adds:[],note:''}
+ open(p.name,'<img class="detail" src="'+imageOf(p)+'" alt=""><p>'+p.desc+'</p>'+
+ (p.options?'<label>'+(p.group===0?'Tipo de carne':'Sabor')+'<select id="choice">'+opts(p.options.map((name,i)=>name+(p.prices.length>1?' · '+money(p.prices[i]):'')))+'</select></label>':'')+
+ (p.group<=1?'<details><summary>Adicionais</summary>'+Object.entries(extras).map(([name,cost])=>'<label class="extra"><input type="checkbox" value="'+name+'">'+name+'<span>+ '+money(cost)+'</span></label>').join('')+'</details>':'')+
+ (p.group===2?'':'<label>Observações<textarea maxlength="180" placeholder="Escreva aqui, se precisar"></textarea></label>')+
+ '<div class="actions">'+stepper(1)+'<button class="cta" id="add"></button></div>')
+ function update(){
+  line.adds=Array.from(content.querySelectorAll('input:checked'),el=>el.value)
+  $('#add').textContent='Adicionar · '+cost(line)
+ }
+ if(p.options){
+  $('#choice').value=option
+  $('#choice').onchange=e=>{line.option=+e.target.value;update()}
+ }
+ content.querySelectorAll('input').forEach(el=>el.onchange=update)
+ bindStep($('.step'),line,update)
+ update()
+ $('#add').onclick=()=>{
+  line.note=content.querySelector('textarea')?.value.trim()||''
+  cart.push(line);persist();basket()
+ }
+}
+function description(l){
+ return [menu[l.id].options?.[l.option],...l.adds.map(a=>' + '+a),l.note?'Obs. '+l.note:''].filter(Boolean).join(' · ')
+}
+function basket(){
+ open('Sua sacola','<div id="lines"></div>')
+ if(!cart.length){
+  content.innerHTML='<p>Sua sacola está vazia.</p><button class="cta" id="continue">Escolher um lanche</button>'
+ }else{
+  cart.forEach((line,i)=>{
+   const p=menu[line.id],item=document.createElement('div')
+   item.className='line'
+   item.innerHTML='<img src="'+imageOf(p)+'" alt=""><div><b>'+p.name+'</b><p></p>'+stepper(line.qty)+'</div><div><b>'+cost(line)+'</b><button>Remover</button></div>'
+   item.querySelector('p').textContent=description(line)
+   item.lastElementChild.querySelector('button').onclick=()=>{cart.splice(i,1);persist();basket()}
+   bindStep(item.querySelector('.step'),line,()=>{persist();item.lastElementChild.querySelector('b').textContent=cost(line);$('#subtotal').textContent=subtotal()})
+   $('#lines').append(item)
+  })
+  $('#lines').insertAdjacentHTML('afterend',notice()+'<h3 class="between">Subtotal <span id="subtotal">'+subtotal()+'</span></h3><button id="checkout" class="cta full">Continuar pedido →</button><button id="continue" class="full">Adicionar mais itens</button>')
+  $('#checkout').onclick=checkout
+ }
+ $('#continue').onclick=()=>{drawer.close();$('#cardapio').scrollIntoView()}
+}
+let draft={}
+function checkout(){
+ open('Finalizar pedido',notice()+'<form id="order"><label>Seu nome<input required maxlength="65" name="nome" autocomplete="name"></label><label>Como receber<select name="modo"><option>Entrega</option><option>Retirada</option></select></label><fieldset><label>Rua e número<input name="rua" required maxlength="110" autocomplete="street-address"></label><label>Bairro e cidade<input name="bairro" required maxlength="90"></label><label>Complemento ou referência<input maxlength="100" name="ref"></label></fieldset><p id="fee"></p><label>Pagamento<select name="pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></label><div id="pix"><b>Pix · Demonstração</b><h3>'+subtotal()+'</h3>Chave de exemplo · pix@exemplo.invalid<p>Sem cobrança. Aguarde a confirmação do valor e a chave oficial da loja pelo WhatsApp.</p></div><h3 class="between">Itens <span>'+subtotal()+'</span></h3><p>O WhatsApp abrirá com o resumo para você conferir e enviar. A loja confirma o pedido e a forma de pagamento.</p><button class="cta full">Abrir resumo no WhatsApp ↗</button><button type="button" class="full" id="back">Voltar à sacola</button></form>')
+ const form=$('#order'),fields=form.elements
+ for(const [k,v] of Object.entries(draft))fields[k].value=v
+ function sync(){
+  const delivery=fields.modo.value==='Entrega'
+  $('fieldset').disabled=$('fieldset').hidden=!delivery
+  $('#fee').textContent=delivery?'Taxa de entrega a consultar. O subtotal inclui apenas os itens.':'Confirme o endereço e horário de retirada com a loja.'
+  $('#pix').hidden=fields.pagamento.value!=='Pix'
+  draft=Object.fromEntries(new FormData(form))
+ }
+ form.oninput=sync;sync()
+ $('#back').onclick=basket
+ form.onsubmit=e=>{
+  e.preventDefault();sync()
+  for(const el of form.querySelectorAll('input[required]:enabled'))if(!el.value.trim()){el.value='';el.reportValidity();return}
+  const text=['Olá, Gorduchinhos! Meu nome é '+draft.nome+'.','Meu pedido:',...cart.map(l=>l.qty+'x '+menu[l.id].name+' '+description(l)+' — '+cost(l)),'Subtotal: '+subtotal()+(pendingPrice()?' (sobremesas a consultar, confirmar valor e disponibilidade)':''),draft.modo+(draft.modo==='Entrega'?' — '+[draft.rua,draft.bairro,draft.ref].filter(Boolean).join(', ')+'. Qual é a taxa?':' — Podem confirmar o endereço?'),'Pagamento: '+draft.pagamento+(draft.pagamento==='Pix'?' (aguardo a chave e o valor final)':'')].join('\n')
+  window.open(contact+encodeURIComponent(text),'_blank','noopener,noreferrer')
+ }
+}
+
+
+
+
+startPanels(quickAdd,customize)
