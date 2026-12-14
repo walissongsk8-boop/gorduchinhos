@@ -143,6 +143,7 @@ function quickAdd(id,option=0){
 }
 function persist(){
  $('.count').textContent=cart.reduce((s,l)=>s+l.qty,0)
+ $('[data-cart]').setAttribute('aria-label','Meu carrinho, quantidade de itens '+$('.count').textContent)
  try{localStorage.setItem(key,JSON.stringify(cart))}catch{}
 }
 persist()
@@ -178,7 +179,7 @@ function customize(id,option=0){
  if(p.options){
   $('#choice').value=option
   $('#choice').onchange=e=>{line.option=+e.target.value
-   if(p.group===4) $('.detail').src=imageOf(p,line.option)
+   if(p.group>=4) $('.detail').src=imageOf(p,line.option)
    update()}
  }
  content.querySelectorAll('input').forEach(el=>el.onchange=update)
@@ -193,9 +194,9 @@ function description(l){
  return [menu[l.id].options?.[l.option],...l.adds.map(a=>' + '+a),l.note?'Obs. '+l.note:''].filter(Boolean).join(' · ')
 }
 function basket(){
- open('Sua sacola','<div id="lines"></div>')
+ open('Meu carrinho','<div id="lines"></div>')
  if(!cart.length){
-  content.innerHTML='<p>Sua sacola está vazia.</p><button class="cta" id="continue">Escolher um lanche</button>'
+  content.innerHTML='<p>Seu carrinho está vazio.</p><button class="cta" id="continue">Escolher um lanche</button>'
  }else{
   cart.forEach((line,i)=>{
    const p=menu[line.id],item=document.createElement('div')
@@ -213,7 +214,7 @@ function basket(){
 }
 let draft={}
 function checkout(){
- open('Finalizar pedido',notice()+'<form id="order"><label>Seu nome<input required maxlength="65" name="nome" autocomplete="name"></label><label>Como receber<select name="modo"><option>Entrega</option><option>Retirada</option></select></label><fieldset><label>Rua e número<input name="rua" required maxlength="110" autocomplete="street-address"></label><label>Bairro e cidade<input name="bairro" required maxlength="90"></label><label>Complemento ou referência<input maxlength="100" name="ref"></label></fieldset><p id="fee"></p><label>Pagamento<select name="pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></label><div id="pix"><b>Pix · Demonstração</b><h3>'+subtotal()+'</h3>Chave de exemplo · pix@exemplo.invalid<p>Sem cobrança. Aguarde a confirmação do valor e a chave oficial da loja pelo WhatsApp.</p></div><h3 class="between">Itens <span>'+subtotal()+'</span></h3><p>O WhatsApp abrirá com o resumo para você conferir e enviar. A loja confirma o pedido e a forma de pagamento.</p><button class="cta full">Abrir resumo no WhatsApp ↗</button><button type="button" class="full" id="back">Voltar à sacola</button></form>')
+ open('Finalizar pedido',notice()+'<form id="order"><label>Seu nome<input required maxlength="65" name="nome" autocomplete="name"></label><label>Como receber<select name="modo"><option>Entrega</option><option>Retirada</option></select></label><fieldset><label>Rua e número<input name="rua" required maxlength="110" autocomplete="street-address"></label><label>Bairro e cidade<input name="bairro" required maxlength="90"></label><label>Complemento ou referência<input maxlength="100" name="ref"></label></fieldset><p id="fee"></p><label>Pagamento<select name="pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></label><div id="pix"><b>Pix · Demonstração</b><h3>'+subtotal()+'</h3>Chave de exemplo · pix@exemplo.invalid<p>Sem cobrança. Aguarde a confirmação do valor e a chave oficial da loja pelo WhatsApp.</p></div><h3 class="between">Itens <span>'+subtotal()+'</span></h3><p>O WhatsApp abrirá com o resumo para você conferir e enviar. A loja confirma o pedido e a forma de pagamento.</p><button class="cta full">Abrir resumo no WhatsApp ↗</button><button type="button" class="full" id="back">Voltar ao carrinho</button></form>')
  const form=$('#order'),fields=form.elements
  for(const [k,v] of Object.entries(draft))fields[k].value=v
  function sync(){

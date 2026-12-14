@@ -55,6 +55,9 @@ function animatePanel(panel){
  watcher.observe(panel)
  const scroll={trigger:panel,start:'top bottom',end:'bottom top',scrub:.32}
  gsap.fromTo(pieces,{yPercent:9},{yPercent:-9,ease:'none',scrollTrigger:scroll})
+ if(panel.id==='sobremesas'){
+  gsap.fromTo(panel.querySelector('.visual'),{backgroundPosition:'50% 25%'},{backgroundPosition:'50% 75%',ease:'none',scrollTrigger:scroll})
+ }
  if(panel.classList.contains('feature')){
   gsap.fromTo(panel.querySelector('.frame'),{scale:.88,rotation:-2,yPercent:5},{scale:1,rotation:1,yPercent:-3,ease:'sine.inOut',scrollTrigger:scroll})
   gsap.from(panel.querySelector('.info'),{y:48,opacity:.08,scrollTrigger:{trigger:panel,start:'top 94%',end:'top 30%',scrub:.27}})
@@ -64,6 +67,7 @@ function animatePanel(panel){
 }
 function build(panel,i,quickAdd,customize){
  const products=menu.filter(p=>p.group===i+3)
+ const desserts=panel.id==='sobremesas'
  const q=s=>panel.querySelector(s)
  panel.tabIndex=0
  panel.setAttribute('role','region')
@@ -71,9 +75,28 @@ function build(panel,i,quickAdd,customize){
  panel.innerHTML='<div class="visual"><div class="frame"></div></div><div class="garnish" aria-hidden="true"></div>'+
  '<div class="info"><div class="kicker">'+signs[i]+'</div><h2>'+titles[i]+'</h2>'+
  '<div class="swap"><button aria-label="Produto anterior">←</button><span></span><button aria-label="Próximo produto">→</button></div>'+
- '<div class="details" aria-live="polite"><h3></h3><p></p><label hidden>Sabor <select></select></label><div class="buy"><b></b><button class="cta">Adicionar à sacola</button></div></div>'+
+ '<div class="details" aria-live="polite"><h3></h3><p></p><label hidden>Sabor <select></select></label><div class="buy"><b></b><button class="cta">Adicionar ao carrinho</button></div></div>'+
  '<button class="edit">Personalizar pedido ↗</button><a class="ask" hidden target="_blank" rel="noopener">Consultar pelo WhatsApp ↗</a></div>'
  let current=[2,0,0][i]
+ if(desserts){
+  products.push(...products.splice(0,2))
+  const strip=document.createElement('div')
+  strip.className='flavors'
+  strip.setAttribute('role','group')
+  strip.setAttribute('aria-label','Escolher sobremesa')
+  products.forEach((p,index)=>{
+   const button=document.createElement('button')
+   button.setAttribute('aria-label',p.name)
+   button.title=p.name
+   const thumb=new Image()
+   thumb.src=productPhoto(p)
+   thumb.alt=''
+   button.append(thumb)
+   button.onclick=()=>{if(index!==current)render(index-current)}
+   strip.append(button)
+  })
+  q('.details').before(strip)
+ }
  const flavor=q('select')
  let revision=0
  async function showPhoto(p,option,direction){
@@ -103,7 +126,8 @@ function build(panel,i,quickAdd,customize){
  function render(step=0){
   current=(current+step+products.length)%products.length
   const p=products[current],unknown=p.prices[0]===null
-  showPhoto(p,0,step)
+  showPhoto(p,0,Math.sign(step))
+  if(desserts)Array.from(q('.flavors').children).forEach((b,n)=>b.setAttribute('aria-pressed',n===current))
   flavor.onchange=()=>showPhoto(p,flavor.selectedIndex,1)
   panel.dataset.item=p.id
   q('.swap span').textContent=String(current+1).padStart(2,'0')+' / '+String(products.length).padStart(2,'0')
@@ -122,8 +146,8 @@ function build(panel,i,quickAdd,customize){
   parts.dataset.kind=p.id===29?'chocolate':p.id===16?'bacon':p.id%2?'odd':'even'
   if(step&&!reduce.matches){
 
-   gsap.fromTo(q('.details'),{x:step*24,opacity:.15},{x:0,opacity:1,duration:.34,overwrite:true})
-   gsap.fromTo(parts,{xPercent:step*6,opacity:0},{xPercent:0,opacity:1,duration:.62,overwrite:'auto'})
+   gsap.fromTo(q('.details'),{x:Math.sign(step)*24,opacity:.15},{x:0,opacity:1,duration:.34,overwrite:true})
+   gsap.fromTo(parts,{xPercent:Math.sign(step)*6,opacity:0},{xPercent:0,opacity:1,duration:.62,overwrite:'auto'})
   }
   const next=new Image()
   next.src=productPhoto(products[(current+1)%products.length])

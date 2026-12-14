@@ -24,10 +24,13 @@ add(3,'Batata simples',15,12)
 add(3,'Batata com cheddar',18,13)
 add(3,'Batata com cheddar e bacon',20,14)
 add(3,'Batata com bacon',18,'batata')
-;[['Refrigerante lata',7,'b0'],['Refrigerante 600 ml',8,'b1'],['Refrigerante 1 L',10,'b2'],['Refrigerante 2 L sabores',13,'b3'],['Coca 2 L',15,'b4'],['Água 500 ml sem gás',3,'b5'],['Água 500 ml com gás',4,'b6'],['Aquarius Fresh 500 ml',6,'b6'],['Antarctica',4,'b7'],['Long neck',10,'b8'],['Sucos',12,'suco'],['Cremes',16,'creme'],['Milk-shake Ovomaltine',23,15]].forEach(([name,price,img],i)=>add(4,name,price,img,'',i===10||i===11?flavors:null))
-add(5,'Casquinha',null,'casquinha','Sorvete na casquinha com canudo de biscoito.')
-add(5,'Cone',null,'cone','Sorvete no cone com cobertura.')
-add(5,'Taça de sorvete',null,'taca','Sorvete na taça com cobertura e canudo de biscoito.')
+;[['Refrigerante lata',7,'b0'],['Refrigerante 600 ml',8,'b1'],['Refrigerante 1 L',10,'b2'],['Refrigerante 2 L sabores',13,'b3'],['Coca 2 L',15,'b4'],['Água 500 ml sem gás',3,'b5'],['Água 500 ml com gás',4,'b6'],['Aquarius Fresh 500 ml',6,'b6'],['Antarctica',4,'b7'],['Long neck',10,'b8'],['Sucos',12,'suco']].forEach(([name,price,img],i)=>add(4,name,price,img,'',i===10?flavors:null))
+// Keep the existing IDs for saved carts.
+add(5,'Cremes',16,'creme','',flavors)
+add(5,'Milk-shake Ovomaltine',23,'catalog/ovomaltine')
+add(5,'Casquinha',null,'catalog/casquinha','Sorvete na casquinha com canudo de biscoito.')
+add(5,'Cone',null,'catalog/cone','Sorvete no cone com cobertura.')
+add(5,'Taça de sorvete',null,'catalog/taca','Sorvete na taça com cobertura e canudo de biscoito.')
 export const money=value=>value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 export function unit(line){
  const p=menu[line.id]

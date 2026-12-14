@@ -21,7 +21,7 @@
 .feature .kicker:before{color:var(--accent)}
 .feature h2{color:var(--accent);font-size:min(12.3vw,21vh);line-height:1.1;letter-spacing:-.075em;margin:.05em 0 .12em;rotate:-4deg;transform-origin:left}
 #bebidas h2{font:italic bold min(13.7vw,23vh)/1 var(--script);margin-left:-9vw;rotate:-6deg}
-#sobremesas h2{font:italic bold min(10.6vw,20vh)/1.1 var(--script);margin:.15em 0 .2em;letter-spacing:-.07em;text-shadow:0 1px 1px #f6c1ae55}
+#sobremesas h2{font:italic bold min(7.45vw,17vh)/1.1 var(--script);margin:.15em 0 .2em;letter-spacing:-.07em;text-shadow:0 1px 1px #f6c1ae55}
 .swap,.buy{display:flex;align-items:center;gap:clamp(14px,2vw,42px)}
 .swap{margin:6px 0 16px}
 .swap button{font:400 36px/1 Arial;min-width:48px;transition:transform .24s}
@@ -134,8 +134,28 @@
 #acompanhamentos .visual{background:radial-gradient(ellipse at 56% 54%,#b94b10,#4a1307 56%,#1e0704)}
 #bebidas .visual{background:radial-gradient(ellipse at 46% 52%,#36898a,#103037 59%,#061417)}
 #bebidas .frame{inset:13% 15% 13% 5%}
-#sobremesas .frame{inset:0;background:#2a1105}
-#sobremesas .frame img{object-fit:cover}
+#sobremesas .visual{
+ background:radial-gradient(ellipse at 54% 48%,#cb7050 0%,#80302a 34%,#410f19 62%,#200811 84%) center/100% 140%
+}
+#sobremesas[data-item="28"] .visual{
+ background-image:radial-gradient(ellipse at 54% 48%,#f78e72,#982546 42%,#3c091e 78%)
+}
+#sobremesas .frame{inset:13% 6% 12% 16%}
+#sobremesas .frame img{filter:drop-shadow(0 18px 14px #21020866)}
+#sobremesas .flavors{display:flex;gap:clamp(5px,1vw,16px);margin:0 0 18px}
+.flavors button{background:#fff4e288;border:2px solid transparent;border-radius:50%;width:clamp(44px,5vw,76px);aspect-ratio:1;padding:3px;display:grid;place-items:center}
+.flavors img{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+.flavors button[aria-pressed=true]{border-color:var(--accent);background:#fff6e5}
+.flavors button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ .flavors button{transition:transform .25s,background .25s}
+ .flavors button:hover{transform:translateY(-3px)}
+}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ #sobremesas .frame{inset:12% 6% 23%}
+ #sobremesas .flavors{gap:clamp(6px,2vw,16px)}
+ .flavors button{width:clamp(44px,14vw,72px)}
+}
 .frame img[src*="catalog/"],#barca>img{filter:drop-shadow(0 15px 13px #17010066)}
 #barca{background:radial-gradient(ellipse at 68% 49%,#883308,#260903 52%,#090402)}
 #barca>img{width:59%;right:2%;height:87%;top:7%;object-fit:contain;mask-image:none}

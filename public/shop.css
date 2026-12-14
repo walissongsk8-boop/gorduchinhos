@@ -76,7 +76,7 @@ option{background:var(--paper);color:#140f08}
 .contact h3{font-size:clamp(26px,3.2vw,60px)}
 .contact p{color:#d4c9bb;margin:12px 0}
 .contact a{color:var(--gold);font-weight:bold}
-/* Sacola */
+/* Carrinho */
 dialog{position:fixed;inset:0 0 0 auto;width:min(520px,100%);margin:0;height:100dvh;max-height:none;max-width:100%;color:var(--ink);background:var(--paper);border:0;padding:0 clamp(18px,3vw,36px) 28px;overscroll-behavior:contain}
 body:has(dialog[open]){overflow:hidden}
 dialog::backdrop{background:#090400a8;backdrop-filter:blur(7px)}
@@ -207,3 +207,5 @@ img[src$="/s9.webp"],img[src$="/s7.webp"]{mask:var(--cut) center/contain no-repe
 img[src$="/s9.webp"]{--cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='309' height='309'%3E%3Cpath d='M0 169L19 135L48 115L87 85L125 57L208 24L309 75V161Q304 220 142 262L44 269L0 239Z'/%3E%3C/svg%3E")}
 img[src$="/s7.webp"]{--cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='309' height='309'%3E%3Cpath d='M0 170L52 105L102 39L213 22L255 99L309 165V254Q158 293 0 262Z'/%3E%3C/svg%3E")}
 .detail[src$="/s9.webp"],.detail[src$="/s7.webp"]{background:none}
+
+.dock [data-cart]{min-height:44px;min-width:44px}
