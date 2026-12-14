@@ -23,7 +23,7 @@ mm.add('(prefers-reduced-motion:no-preference)',()=>{
  gsap.from('#items',{y:64,scrollTrigger:link('#cardapio','top 95%','top 32%')})
 
 
- gsap.from('.signature',{yPercent:44,rotation:-3,opacity:.12,scrollTrigger:link('.contact','top bottom','clamp(top 62%)')})
+ gsap.from('.contact-info h2',{y:16,opacity:.65,scrollTrigger:link('.contact-info','top bottom','clamp(top 72%)')})
  const stage=$('.stage')
  const pan=gsap.quickTo('.track','x',{duration:.6,ease:'power2.out'})
  const lift=gsap.quickTo('.track','y',{duration:.6,ease:'power2.out'})

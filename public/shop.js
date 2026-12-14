@@ -104,6 +104,7 @@ $('#comboBuy').onclick=()=>quickAdd(12)
 
 
 $('.location').href=contact+encodeURIComponent('Olá! Qual o endereço para retirada e o horário de atendimento?')
+$('.contact-whatsapp').href=contact+encodeURIComponent('Olá, Gorduchinhos! Gostaria de falar com a loja.')
 groups.forEach((name,i)=>{
  const b=document.createElement('button')
  b.textContent=name
