@@ -19,7 +19,7 @@
 .arrow{position:absolute;top:66%;translate:0 -50%;font:400 clamp(36px,4.6vw,94px)/1 Arial;transition:transform .25s}
 .arrow:hover{transform:scale(1.22)}
 .prev{left:18%}.next{right:18%}
-.counter,.purchase,.actions,.between,.top,.step,.contact{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.counter,.purchase,.actions,.between,.top,.step{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .counter{width:90%;margin:1.8vh auto 0;border-top:1px solid #28190066;padding-top:2.4vh}
 .summary{display:grid;grid-template-columns:max-content 1fr;column-gap:2vw;align-items:center;max-width:49vw}
 .position{grid-row:1/3;white-space:nowrap;align-self:start;padding-top:10px}
@@ -70,12 +70,53 @@ option{background:var(--paper);color:#140f08}
 .photos{position:absolute;left:39%;width:79%;height:82%;display:flex;gap:1.5vw;rotate:-7deg}
 .photos>div{height:88%;width:32%;overflow:hidden}
 .photos>div:nth-child(2){align-self:end}
-.contact{flex-wrap:wrap;padding:7vh var(--pad) 10vh;background:#080706}
-.signature{font-size:12.7vw;letter-spacing:-.055em;margin-bottom:4vh;width:100%;white-space:nowrap;color:var(--gold)}
-.signature span{color:var(--red)}
-.contact h3{font-size:clamp(26px,3.2vw,60px)}
-.contact p{color:#d4c9bb;margin:12px 0}
-.contact a{color:var(--gold);font-weight:bold}
+.contact {
+  display: block;
+  background: #080706;
+}
+.contact-facade {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.contact-info {
+  padding: clamp(36px, 6vw, 88px) var(--pad) clamp(28px, 4vw, 60px);
+  background: linear-gradient(to bottom, #38342f, #171411 32%, #080706 85%);
+}
+.contact h2 {
+  margin-bottom: .5em;
+  color: var(--gold);
+  font-size: clamp(36px, 6vw, 88px);
+  line-height: 1.05;
+}
+.contact h3 { font-size: clamp(20px, 2vw, 30px); }
+.contact p { max-width: 52ch; color: #d4c9bb; margin: 12px 0 20px; }
+.contact-actions, .contact-credit {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.contact-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 100px;
+  color: var(--gold);
+  font-weight: bold;
+}
+.contact-actions a:hover { background: var(--gold); color: var(--ink); }
+.contact-credit {
+  justify-content: space-between;
+  margin: 0 var(--pad);
+  padding: 16px 0 24px;
+  border-top: 1px solid #443d35;
+  font-size: 13px;
+  color: #c2b8aa;
+}
+.contact-credit a { display: inline-flex; align-items: center; min-height: 44px; color: var(--paper); }
 /* Carrinho */
 dialog{position:fixed;inset:0 0 0 auto;width:min(520px,100%);margin:0;height:100dvh;max-height:none;max-width:100%;color:var(--ink);background:var(--paper);border:0;padding:0 clamp(18px,3vw,36px) 28px;overscroll-behavior:contain}
 body:has(dialog[open]){overflow:hidden}
@@ -158,7 +199,6 @@ fieldset{padding:0;margin:0;border:0}
 .caption{text-align:left}
 .actions{gap:9px}.actions .cta{padding-inline:10px;flex:1;font-size:11px}
 .line{grid-template-columns:49px 1fr auto;gap:9px;font-size:14px}
-.contact{padding-bottom:7vh;gap:28px}
 .contact p{font-size:14px}
 .step button{width:34px}
 }
