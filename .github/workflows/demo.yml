@@ -1,0 +1,69 @@
+name: Verificar demonstração pública
+on:
+  push:
+    branches: [verificacao-demo-1bcd693]
+permissions: {}
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Conferir site sem autenticação
+        run: |
+          curl -fsS 'https://gorduchinhos-bzkl.vercel.app/manifest.json' | grep '"count"'
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.51.1
+          cat > demo.mjs <<'ENDJS'
+          import {chromium} from 'playwright-core'
+          import assert from 'node:assert/strict'
+          const browser=await chromium.launch({channel:'chrome'})
+          const url=process.argv[2]||'http://127.0.0.1:4173/'
+          try{
+          for(const [width,height,mode] of [[390,844,'mobile'],[1366,768,'desktop']]){
+          const p=await browser.newPage({viewport:{width,height},hasTouch:width<500})
+          p.setDefaultTimeout(15000)
+          const errors=[]
+          p.on('pageerror',e=>errors.push(e.message))
+          await p.addInitScript(()=>{window.open=u=>window.preview=u})
+          await p.goto(url,{waitUntil:'domcontentloaded'});assert.equal(await p.title(),'Gorduchinhos • Camada por camada')
+          const count=await p.evaluate(async mode=>{
+           const {count,width:w,height:h}=await fetch('manifest.json').then(r=>r.json()).then(m=>({...m,...m[mode]}))
+           let next=0
+           await Promise.all(Array.from({length:5},async()=>{
+           while(next<count){
+           const f=mode+'/'+String(next++).padStart(3,'0')+'.webp'
+           const r=await fetch(f)
+           if(!r.ok||!r.headers.get('Content-Type').includes('webp'))throw Error(f)
+           const im=await createImageBitmap(await r.blob())
+           if(im.width!==w||im.height!==h)throw Error(f)
+           im.close()
+           }
+           }))
+           return count
+          },mode)
+          assert.equal(count,192)
+          for(const f of [0,1,0]){
+           await p.evaluate(t=>scrollTo(0,t*(document.querySelector('main').offsetHeight-innerHeight)),f)
+           await p.waitForFunction(n=>+document.querySelector('canvas').dataset.frame===n,191*f)
+          }
+          for(const id of ['vitrine','barca','acompanhamentos','bebidas','sobremesas','cardapio']){
+           await p.evaluate(id=>document.getElementById(id).scrollIntoView(),id)
+           await p.waitForTimeout(320)
+           assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+          }
+          await p.click('.row[data-product="3"]')
+          await p.selectOption('#choice','4')
+          await p.click('#add')
+          assert.match(await p.textContent('#subtotal'),/32,00/)
+          await p.click('#checkout')
+          assert.match(await p.textContent('#pix'),/Demonstração/)
+          await p.fill('[name=nome]','Demonstração')
+          await p.selectOption('[name=modo]','Retirada')
+          await p.click('#order .cta')
+          assert.match(decodeURIComponent(await p.evaluate(()=>window.preview)),/Picanha/)
+          assert.deepEqual(errors,[])
+          console.log(mode,count,'OK')
+          await p.close()
+          }
+          }finally{await browser.close()}
+          ENDJS
+          node demo.mjs 'https://gorduchinhos-bzkl.vercel.app/'
