@@ -53,6 +53,11 @@ function paint(){
   drawn=-1
  }
  if(drawn!==target){
+  if(mode==='mobile'){
+   // Abra o enquadramento antes de as batatas alcançarem as bordas do quadro.
+   const opening=1-smooth(clamp((target-18)/23))
+   canvas.style.setProperty('--frame-width',(100+74*opening)+'%')
+  }
   ctx.drawImage(bitmap,0,0)
   canvas.dataset.frame=drawn=target
   $('picture').hidden=true

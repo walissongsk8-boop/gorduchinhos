@@ -63,3 +63,71 @@ footer{bottom:0}
 }
 @media(prefers-reduced-motion:reduce){article div{transform:none!important}}
 
+
+/* Abertura no celular: legenda, filme e controle têm áreas próprias. */
+@media (max-width: 740px) and (orientation: portrait) {
+  #inicio section {
+    display: grid;
+    grid-template-rows: minmax(min-content, 1fr) minmax(0, 65%) minmax(44px, .42fr);
+    padding: var(--nav) 0 env(safe-area-inset-bottom, 0px);
+    background: linear-gradient(165deg, #332016, #130d09 22%, #040302 43%, #030202 68%, #1f120a);
+  }
+  #inicio article, #inicio .end {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    align-self: center;
+    justify-self: center;
+    translate: none;
+    transform: none;
+    text-align: center;
+  }
+  #inicio h1 { font-size: min(12.18vw, 6.79vh); }
+  #inicio .end { font-size: min(10.5vw, 6.3vh); }
+  #inicio .film {
+    position: relative;
+    inset: auto;
+    grid-area: 2 / 1;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    translate: none;
+    overflow: hidden;
+    mask-image: none;
+  }
+  #inicio .film canvas, #inicio .film picture img {
+    left: 50%;
+    width: var(--frame-width, 174%);
+    height: 100%;
+    translate: -50% 0;
+    object-fit: contain;
+  }
+  #inicio canvas:not([data-frame]) { visibility: hidden; }
+  #inicio footer {
+    position: static;
+    grid-area: 3 / 1;
+    align-self: center;
+    padding: 0 var(--pad);
+  }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) and (max-width: 960px) {
+  #inicio .film {
+    left: 67%;
+    top: 52%;
+    width: 66%;
+    height: 65dvh;
+    aspect-ratio: auto;
+    mask-image: none;
+  }
+  #inicio .film canvas, #inicio .film picture img { object-fit: contain; }
+  #inicio article, #inicio .end {
+    left: var(--pad);
+    top: 50%;
+    bottom: auto;
+    width: 28%;
+    text-align: left;
+  }
+  #inicio .end { translate: 0 -50%; font-size: min(5.6vw, 7.7vh); }
+  #inicio h1 { font-size: min(5.775vw, 10.5vh); }
+}
