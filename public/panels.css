@@ -12,11 +12,11 @@
 #sobremesas{--hue:#f6c1ae;--fg:#4e120e;--accent:#a4140b}
 .feature .visual{position:absolute;inset:0 0 0 43%;overflow:hidden;clip-path:polygon(13% 0,100% 0,100% 100%,2% 100%,0 89%,4% 78%,3% 69%,6% 52%,5% 49%,8% 36%,6% 34%,10% 28%,9% 16%)}
 #bebidas .visual{inset:0 47% 0 0;clip-path:polygon(0 0,99% 0,96% 12%,98% 16%,94% 30%,95% 37%,92% 54%,94% 59%,91% 69%,93% 71%,88% 100%,0 100%)}
-.frame{position:absolute;inset:-3%;background:#2a1105}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
-#bebidas .frame{inset:0;background:#120803}
-#bebidas .frame img{object-fit:contain;background:#160b06}
-#bebidas:is([data-item="27"],[data-item="28"]) .frame img{object-fit:cover}
+.frame{position:absolute;inset:12% 5% 12% 15%}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+
+
+
 .feature .info{width:40%;z-index:2}
 .feature .kicker:before{color:var(--accent)}
 .feature h2{color:var(--accent);font-size:min(12.3vw,21vh);line-height:1.1;letter-spacing:-.075em;margin:.05em 0 .12em;rotate:-4deg;transform-origin:left}
@@ -55,7 +55,7 @@
 .quote{border-left:3px solid var(--red);padding-left:14px}
 .line>div:last-child b{white-space:nowrap}
 @media(min-aspect-ratio:17/10){
- #bebidas .frame img{object-fit:contain}
+
  .feature{min-height:max(92svh,48vw)}
 }
 @media(max-width:1050px){
@@ -105,16 +105,16 @@
 #sobremesas .garnish i:nth-child(4){left:43%}
 #sobremesas .garnish i:nth-child(1){left:56%;top:11%}
 #sobremesas .garnish i:nth-child(2){left:46%;top:68%}
-#bebidas .frame img{object-fit:cover}
-#bebidas .frame{inset:-2%}
-#bebidas:not([data-item="27"]):not([data-item="28"]) .frame img{object-fit:contain;background:radial-gradient(#582805,#160c06 72%)}
+
+
+
 @media(max-width:760px),(max-aspect-ratio:9/10){
  #bebidas h2{font-size:20vw;margin:0}
  #sobremesas h2{font-size:15.3vw}
  #bebidas .garnish i:nth-child(1),#sobremesas .garnish i:nth-child(1){left:9%;top:33%}
  #bebidas .garnish i:nth-child(2),#sobremesas .garnish i:nth-child(2){left:8%;top:55%}
  #bebidas .garnish i:nth-child(4),#sobremesas .garnish i:nth-child(4){left:86%;top:45%}
- #bebidas .frame img{object-fit:cover!important}
+
  .feature .info{padding-bottom:10px}
 }
 .torn:before{translate:0 var(--curl,0px)}
@@ -129,3 +129,23 @@
  .feature .buy b{font-size:22px}
 }
 
+
+/* Keep the product inside the torn paper edge throughout the scroll. */
+#acompanhamentos .visual{background:radial-gradient(ellipse at 56% 54%,#b94b10,#4a1307 56%,#1e0704)}
+#bebidas .visual{background:radial-gradient(ellipse at 46% 52%,#36898a,#103037 59%,#061417)}
+#bebidas .frame{inset:13% 15% 13% 5%}
+#sobremesas .frame{inset:0;background:#2a1105}
+#sobremesas .frame img{object-fit:cover}
+.frame img[src*="catalog/"],#barca>img{filter:drop-shadow(0 15px 13px #17010066)}
+#barca{background:radial-gradient(ellipse at 68% 49%,#883308,#260903 52%,#090402)}
+#barca>img{width:59%;right:2%;height:87%;top:7%;object-fit:contain;mask-image:none}
+#barca:after{display:none}
+#drawer .detail,#drawer .line img,#items .row img{object-fit:contain}
+@media(max-aspect-ratio:11/10){
+ #barca>img{width:94%;margin:calc(var(--nav) + 30vw + 4vh) auto 2vh;right:auto;height:auto;top:auto}
+ #barca{background:radial-gradient(ellipse at 50% 40%,#883308,#260903 48%,#090402)}
+}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ #acompanhamentos .frame,#bebidas .frame{inset:12% 7% 26%}
+}
+@media(min-width:761px) and (min-aspect-ratio:9/10) and (max-height:500px){#bebidas .frame{inset:20% 15% 20% 5%}}

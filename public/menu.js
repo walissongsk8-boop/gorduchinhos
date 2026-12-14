@@ -37,3 +37,33 @@ export function unit(line){
 export const amount=line=>unit(line)===null?null:Math.round(unit(line)*100)*line.qty/100
 export const total=cart=>cart.reduce((sum,line)=>sum+Math.round((amount(line)??0)*100),0)/100
 export const contact='https://wa.me/5564993348307?text='
+
+
+// IDs 12–26 follow the existing menu. The two bacon filenames in the ZIP are reversed.
+const photos = [
+  "combos-barca",
+  "batatas-tradicional",
+  "batatas-cheddar",
+  "batatas-bacon",
+  "batatas-cheddar-bacon",
+  "refrigerantes-coca-lata",
+  "refrigerantes-guarana-garrafa-b",
+  "refrigerantes-coca-garrafa",
+  "refrigerantes-fanta-garrafa-b",
+  "refrigerantes-coca-2l",
+  "bebidas-agua-sem-gas",
+  "bebidas-agua-com-gas",
+  "bebidas-aquarius",
+  "bebidas-antarctica",
+  "bebidas-long-neck"
+]
+const catalog = key => 'food/catalog/'+key+'.webp'
+photos.forEach((name,i)=>menu[12+i].img=catalog(name))
+
+export function productPhoto(p,option=0){
+ if(p.id!==27 && p.id!==28)return p.img
+ const flavor=p.options[option]
+ if(!flavor || (p.id===27 && ['Acerola','Goiaba','Cupuaçu'].includes(flavor)))return p.img
+ const slug=flavor.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ return catalog((p.id===27?'sucos-':'cremes-')+slug)
+}

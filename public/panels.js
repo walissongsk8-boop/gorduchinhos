@@ -1,8 +1,8 @@
-﻿import {menu,money,contact} from './menu.js'
+﻿import {productPhoto,menu,money,contact} from './menu.js'
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const copy=[
- 'Batatas onduladas, na versão simples.',
+ 'Batatas fritas, na versão simples.',
  'Batatas com cobertura de cheddar.',
  'Cheddar sobre as batatas e bacon por cima.',
  'Porção de batatas com bacon.',
@@ -56,7 +56,7 @@ function animatePanel(panel){
  const scroll={trigger:panel,start:'top bottom',end:'bottom top',scrub:.32}
  gsap.fromTo(pieces,{yPercent:9},{yPercent:-9,ease:'none',scrollTrigger:scroll})
  if(panel.classList.contains('feature')){
-  gsap.fromTo(panel.querySelector('.frame'),{scale:1.13,rotation:-2,yPercent:4},{scale:1,rotation:1,yPercent:-3,ease:'none',scrollTrigger:scroll})
+  gsap.fromTo(panel.querySelector('.frame'),{scale:.88,rotation:-2,yPercent:5},{scale:1,rotation:1,yPercent:-3,ease:'sine.inOut',scrollTrigger:scroll})
   gsap.from(panel.querySelector('.info'),{y:48,opacity:.08,scrollTrigger:{trigger:panel,start:'top 94%',end:'top 30%',scrub:.27}})
   gsap.to(panel.querySelector('.info'),{y:-30,scrollTrigger:{trigger:panel,start:'bottom 32%',end:'bottom top',scrub:.27}})
  }
@@ -75,17 +75,36 @@ function build(panel,i,quickAdd,customize){
  '<button class="edit">Personalizar pedido ↗</button><a class="ask" hidden target="_blank" rel="noopener">Consultar pelo WhatsApp ↗</a></div>'
  let current=[2,0,0][i]
  const flavor=q('select')
+ let revision=0
+ async function showPhoto(p,option,direction){
+  const request=++revision
+  const photo=new Image()
+  photo.alt=[p.name,p.options?.[option]].filter(Boolean).join(' · ')
+  photo.draggable=false
+  photo.src=productPhoto(p,option)
+  const frame=q('.frame')
+  try { await photo.decode() }
+  catch {
+   if(request===revision)frame.replaceChildren(document.createTextNode(photo.alt))
+   return
+  }
+  if(request!==revision)return
+  const prior=frame.lastElementChild
+  if(!prior||reduce.matches){
+   frame.replaceChildren(photo)
+   return
+  }
+  gsap.killTweensOf(frame.children)
+  frame.replaceChildren(prior,photo)
+  gsap.to(prior,{opacity:0,scale:.92,duration:.28,onComplete:()=>prior.remove()})
+  gsap.fromTo(photo,{xPercent:direction*5,scale:.87,rotation:direction*3,opacity:0},
+   {opacity:1,xPercent:0,scale:1,rotation:0,duration:.55,ease:'power3.out'})
+ }
  function render(step=0){
   current=(current+step+products.length)%products.length
   const p=products[current],unknown=p.prices[0]===null
-  const photo=new Image()
-  photo.alt=p.name
-  photo.draggable=false
-  photo.src=p.img
-  const frame=q('.frame')
-  const prior=frame.lastElementChild
-  while(frame.children.length>1)frame.firstElementChild.remove()
-  frame.append(photo)
+  showPhoto(p,0,step)
+  flavor.onchange=()=>showPhoto(p,flavor.selectedIndex,1)
   panel.dataset.item=p.id
   q('.swap span').textContent=String(current+1).padStart(2,'0')+' / '+String(products.length).padStart(2,'0')
   q('h3').textContent=p.name
@@ -102,12 +121,12 @@ function build(panel,i,quickAdd,customize){
   const parts=q('.garnish')
   parts.dataset.kind=p.id===29?'chocolate':p.id===16?'bacon':p.id%2?'odd':'even'
   if(step&&!reduce.matches){
-   gsap.fromTo(photo,{xPercent:step*14,scale:1.1,rotation:step*4,opacity:0},{opacity:1,xPercent:0,scale:1,rotation:0,duration:.65,ease:'power3.out',onComplete:()=>prior?.remove()})
+
    gsap.fromTo(q('.details'),{x:step*24,opacity:.15},{x:0,opacity:1,duration:.34,overwrite:true})
    gsap.fromTo(parts,{xPercent:step*6,opacity:0},{xPercent:0,opacity:1,duration:.62,overwrite:'auto'})
-  }else prior?.remove()
+  }
   const next=new Image()
-  next.src=products[(current+1)%products.length].img
+  next.src=productPhoto(products[(current+1)%products.length])
  }
  render()
  q('.swap button:first-child').onclick=()=>render(-1)

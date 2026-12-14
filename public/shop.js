@@ -1,5 +1,5 @@
 import {startPanels} from './panels.js'
-﻿import {menu,meats,extras,groups,money,amount,total,contact} from './menu.js'
+﻿import {productPhoto,menu,meats,extras,groups,money,amount,total,contact} from './menu.js'
 const $=s=>document.querySelector(s)
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 const wrap=gsap.utils.wrap(0,12)
@@ -110,7 +110,7 @@ groups.forEach((name,i)=>{
  b.onclick=()=>{category(i); document.querySelector('#cardapio').scrollIntoView({block:'start'})}
  $('.filters').append(b)
 })
-const imageOf=p=>p.id<12?'food/s'+p.id+'.webp':p.img
+const imageOf=(p,option)=>p.id<12?'food/s'+p.id+'.webp':productPhoto(p,option)
 function category(group){
  Array.from($('.filters').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===group))
  $('#items').replaceChildren()
@@ -166,7 +166,7 @@ function bindStep(node,line,update){
 }
 function customize(id,option=0){
  const p=menu[id],line={id,option,qty:1,adds:[],note:''}
- open(p.name,'<img class="detail" src="'+imageOf(p)+'" alt=""><p>'+p.desc+'</p>'+
+ open(p.name,'<img class="detail" src="'+imageOf(p,option)+'" alt=""><p>'+p.desc+'</p>'+
  (p.options?'<label>'+(p.group===0?'Tipo de carne':'Sabor')+'<select id="choice">'+opts(p.options.map((name,i)=>name+(p.prices.length>1?' · '+money(p.prices[i]):'')))+'</select></label>':'')+
  (p.group<=1?'<details><summary>Adicionais</summary>'+Object.entries(extras).map(([name,cost])=>'<label class="extra"><input type="checkbox" value="'+name+'">'+name+'<span>+ '+money(cost)+'</span></label>').join('')+'</details>':'')+
  (p.group===2?'':'<label>Observações<textarea maxlength="180" placeholder="Escreva aqui, se precisar"></textarea></label>')+
@@ -177,7 +177,9 @@ function customize(id,option=0){
  }
  if(p.options){
   $('#choice').value=option
-  $('#choice').onchange=e=>{line.option=+e.target.value;update()}
+  $('#choice').onchange=e=>{line.option=+e.target.value
+   if(p.group===4) $('.detail').src=imageOf(p,line.option)
+   update()}
  }
  content.querySelectorAll('input').forEach(el=>el.onchange=update)
  bindStep($('.step'),line,update)
@@ -198,7 +200,7 @@ function basket(){
   cart.forEach((line,i)=>{
    const p=menu[line.id],item=document.createElement('div')
    item.className='line'
-   item.innerHTML='<img src="'+imageOf(p)+'" alt=""><div><b>'+p.name+'</b><p></p>'+stepper(line.qty)+'</div><div><b>'+cost(line)+'</b><button>Remover</button></div>'
+   item.innerHTML='<img src="'+imageOf(p,line.option)+'" alt=""><div><b>'+p.name+'</b><p></p>'+stepper(line.qty)+'</div><div><b>'+cost(line)+'</b><button>Remover</button></div>'
    item.querySelector('p').textContent=description(line)
    item.lastElementChild.querySelector('button').onclick=()=>{cart.splice(i,1);persist();basket()}
    bindStep(item.querySelector('.step'),line,()=>{persist();item.lastElementChild.querySelector('b').textContent=cost(line);$('#subtotal').textContent=subtotal()})
