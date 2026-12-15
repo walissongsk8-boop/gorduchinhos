@@ -91,6 +91,9 @@ option{background:var(--paper);color:#140f08}
 }
 .contact h3 { font-size: clamp(20px, 2vw, 30px); }
 .contact p { max-width: 52ch; color: #d4c9bb; margin: 12px 0 20px; }
+.contact-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px 32px; margin: 8px 0 28px; font-style: normal; }
+.contact-details p { margin: 0; }
+.contact-details b { display: block; margin-bottom: 4px; color: var(--paper); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
 .contact-actions, .contact-credit {
   display: flex;
   align-items: center;

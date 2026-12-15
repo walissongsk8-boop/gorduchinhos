@@ -103,7 +103,6 @@ $('#comboBuy').textContent='Pedir barca · '+money(menu[12].prices[0])
 $('#comboBuy').onclick=()=>quickAdd(12)
 
 
-$('.location').href=contact+encodeURIComponent('Olá! Qual o endereço para retirada e o horário de atendimento?')
 $('.contact-whatsapp').href=contact+encodeURIComponent('Olá, Gorduchinhos! Gostaria de falar com a loja.')
 groups.forEach((name,i)=>{
  const b=document.createElement('button')
@@ -221,7 +220,7 @@ function checkout(){
  function sync(){
   const delivery=fields.modo.value==='Entrega'
   $('fieldset').disabled=$('fieldset').hidden=!delivery
-  $('#fee').textContent=delivery?'Taxa de entrega a consultar. O subtotal inclui apenas os itens.':'Confirme o endereço e horário de retirada com a loja.'
+  $('#fee').textContent=delivery?'Taxa de entrega a consultar. O subtotal inclui apenas os itens.':'Retirada na loja: Av. Pará, 1452, Centro, Iporá. Todos os dias, das 19h às 3h.'
   $('#pix').hidden=fields.pagamento.value!=='Pix'
   draft=Object.fromEntries(new FormData(form))
  }
@@ -230,7 +229,7 @@ function checkout(){
  form.onsubmit=e=>{
   e.preventDefault();sync()
   for(const el of form.querySelectorAll('input[required]:enabled'))if(!el.value.trim()){el.value='';el.reportValidity();return}
-  const text=['Olá, Gorduchinhos! Meu nome é '+draft.nome+'.','Meu pedido:',...cart.map(l=>l.qty+'x '+menu[l.id].name+' '+description(l)+' — '+cost(l)),'Subtotal: '+subtotal()+(pendingPrice()?' (sobremesas a consultar, confirmar valor e disponibilidade)':''),draft.modo+(draft.modo==='Entrega'?' — '+[draft.rua,draft.bairro,draft.ref].filter(Boolean).join(', ')+'. Qual é a taxa?':' — Podem confirmar o endereço?'),'Pagamento: '+draft.pagamento+(draft.pagamento==='Pix'?' (aguardo a chave e o valor final)':'')].join('\n')
+  const text=['Olá, Gorduchinhos! Meu nome é '+draft.nome+'.','Meu pedido:',...cart.map(l=>l.qty+'x '+menu[l.id].name+' '+description(l)+' — '+cost(l)),'Subtotal: '+subtotal()+(pendingPrice()?' (sobremesas a consultar, confirmar valor e disponibilidade)':''),draft.modo+(draft.modo==='Entrega'?' — '+[draft.rua,draft.bairro,draft.ref].filter(Boolean).join(', ')+'. Qual é a taxa?':' — Vou retirar na loja (Av. Pará, 1452).'),'Pagamento: '+draft.pagamento+(draft.pagamento==='Pix'?' (aguardo a chave e o valor final)':'')].join('\n')
   window.open(contact+encodeURIComponent(text),'_blank','noopener,noreferrer')
  }
 }
