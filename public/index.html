@@ -41,9 +41,11 @@
 </section>
 </main>
 <nav class="dock" aria-label="Pedidos">
-<a class="logo" href="#inicio"><img src="logo.webp" alt="Gorduchinhos"></a>
-<a href="#vitrine">Vitrine</a><a class="barcalink" href="#barca">Barca</a><a href="#cardapio">Cardápio <span>rápido</span></a>
-<button data-cart aria-haspopup="dialog"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M1 3h3l3.3 13h12M5 6h17l-2.8 7H7"/><circle cx="9" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/></svg>Carrinho <b class="count">0</b></button></nav>
+<a class="logo" href="#inicio" aria-label="Gorduchinho's, voltar ao início"><img src="logo.webp" alt="Gorduchinhos"></a>
+<div class="dock-links"><a href="#vitrine">Vitrine</a><a class="barcalink" href="#barca">Barca</a><a href="#cardapio">Cardápio <span>rápido</span></a></div>
+<div class="dock-end"><p class="status"><i aria-hidden="true"></i><span class="status-text">Todos os dias, 19h às 3h</span></p><button data-cart aria-haspopup="dialog"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M1 3h3l3.3 13h12M5 6h17l-2.8 7H7"/><circle cx="9" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/></svg><span class="cart-label">Carrinho</span> <b class="count">0</b></button></div>
+<div class="dock-progress" aria-hidden="true"></div>
+</nav>
 <div id="vitrine" class="shop">
 <div class="kicker">A vitrine</div>
 <div class="stage" tabindex="0" role="region" aria-label="Vitrine de sanduíches. Use as setas para navegar.">
@@ -80,6 +82,7 @@
 </div>
 <dialog id="drawer" aria-labelledby="drawerTitle"><div class="top"><h2 id="drawerTitle"></h2><button aria-label="Fechar" id="close">×</button></div><div id="content"></div></dialog>
 <script type="module" src="motion.js"></script>
+<script type="module" src="header.js"></script>
 </html>
 
 
