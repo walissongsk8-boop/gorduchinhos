@@ -8,7 +8,7 @@
 .light{background:radial-gradient(ellipse 37% 56% at 47% 65%,#fb561d85,transparent),radial-gradient(ellipse 25% 7% at 50% 92%,#6a160588,transparent)}
 .giant{width:max-content;position:absolute;left:0;right:0;margin:auto;top:0;line-height:1;white-space:nowrap;text-transform:uppercase;letter-spacing:-.065em;color:#241609}
 .track{perspective:1200px}
-.track img{position:absolute;top:57%;left:50%;height:86%;width:min(46vw,51svh);object-fit:contain;filter:drop-shadow(0 16px 12px #520a023d)}
+.track img{position:absolute;top:57%;left:0;right:0;margin:auto;height:86%;width:min(46vw,51svh);object-fit:contain;filter:drop-shadow(0 16px 12px #520a023d)}
 .particles img{position:absolute;width:clamp(20px,3.8vw,74px);filter:drop-shadow(0 7px 5px #64140060)}
 .particles img:nth-child(1){left:30%;top:44%}
 .particles img:nth-child(2){right:25%;top:60%}

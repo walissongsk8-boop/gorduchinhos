@@ -16,7 +16,7 @@ const slides=Array.from({length:5},(_,i)=>{
  return img
 })
 function pose(k){
- return {xPercent:-50+k*stage.clientWidth*46/slides[0].offsetWidth,yPercent:-50,
+ return {x:k*stage.clientWidth*.46,yPercent:-50,
  scale:k===0?1:.69,rotationY:k*-32,rotation:k*6,zIndex:5-Math.abs(k),opacity:k===0?1:Math.abs(k)===1?.55:0}
 }
 function position(){
