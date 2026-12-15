@@ -30,8 +30,8 @@ article div:first-child{opacity:1}
 article small{display:flex;align-items:center;gap:12px}
 article small:after{order:-1;margin:0}
 article small:before{content:attr(data-num);color:var(--gold)}
-h1{margin-top:.16em;font-size:min(8.25vw,15vh);line-height:.98}
-h1 em{display:inline-block;transform:rotate(-4deg);margin-left:.1em;margin-top:.18em;transform-origin:left}
+:is(h1,h2.camada){margin-top:.16em;font-size:min(8.25vw,15vh);line-height:.98}
+:is(h1,h2.camada) em{display:inline-block;transform:rotate(-4deg);margin-left:.1em;margin-top:.18em;transform-origin:left}
 .end{position:absolute;left:50%;bottom:7%;font-size:min(8vw,11vh);font-family:var(--display);letter-spacing:-.065em;line-height:1.05;white-space:nowrap;opacity:calc(2 * var(--finish) - 1);translate:-50% 0;text-shadow:0 3px 24px black}
 footer{position:absolute;bottom:3%;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between}
 footer button{letter-spacing:inherit;text-transform:inherit}
@@ -41,7 +41,7 @@ footer strong{color:var(--gold)}
 @media(max-aspect-ratio:11/10){
 article{top:32%;width:100%;left:0;text-align:center}
 article small{justify-content:center}
-h1{font-size:min(17.4vw,9.7vh)}
+:is(h1,h2.camada){font-size:min(17.4vw,9.7vh)}
 .film{width:min(100vw,74vh);left:50%;top:calc(64% - 3% * var(--finish));mask-image:none}
 .end{bottom:auto;top:25%;font-size:min(15vw,9vh);white-space:normal;text-align:center;width:95%}
 }
@@ -82,7 +82,7 @@ footer{bottom:0}
     transform: none;
     text-align: center;
   }
-  #inicio h1 { font-size: min(12.18vw, 6.79vh); }
+  #inicio :is(h1,h2.camada) { font-size: min(12.18vw, 6.79vh); }
   #inicio .end { font-size: min(10.5vw, 6.3vh); }
   #inicio .film {
     position: relative;
@@ -129,5 +129,5 @@ footer{bottom:0}
     text-align: left;
   }
   #inicio .end { translate: 0 -50%; font-size: min(5.6vw, 7.7vh); }
-  #inicio h1 { font-size: min(5.775vw, 10.5vh); }
+  #inicio :is(h1,h2.camada) { font-size: min(5.775vw, 10.5vh); }
 }
