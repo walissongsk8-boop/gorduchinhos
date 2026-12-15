@@ -3,6 +3,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="logo.webp"><title>Gorduchinhos • Camada por camada</title>
+<meta name="description" content="Gorduchinhos Sanduicheria em Iporá (GO), aberta todos os dias das 19h às 3h: X-Bacon, X-Tudo, Barca para dividir, batatas, bebidas e sobremesas. Monte seu pedido no site e envie pelo WhatsApp para entrega ou retirada.">
+<link rel="canonical" href="https://gorduchinhos.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Gorduchinhos Sanduicheria">
+<meta property="og:title" content="Gorduchinhos • Camada por camada">
+<meta property="og:description" content="Lanches, Barca para dividir, batatas e bebidas. Monte seu pedido e envie pelo WhatsApp.">
+<meta property="og:url" content="https://gorduchinhos.vercel.app/">
+<meta property="og:image" content="https://gorduchinhos.vercel.app/og-gorduchinhos.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Barca da Gorduchinhos com dois lanches, batatas e refrigerante">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Gorduchinho's Sanduicheria","servesCuisine":"Lanches","url":"https://gorduchinhos.vercel.app/","image":"https://gorduchinhos.vercel.app/og-gorduchinhos.jpg","address":{"@type":"PostalAddress","streetAddress":"Av. Pará, 1452, Centro","addressLocality":"Iporá","addressRegion":"GO","postalCode":"76200-000","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"19:00","closes":"03:00"}],"areaServed":"Iporá, GO"}</script>
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="estilo.css">
 <script src="vendor/gsap.js" defer></script>
 <script src="vendor/ScrollTrigger.js" defer></script>
@@ -16,11 +30,11 @@
 </div>
 <article>
 <div><small>A base</small><h1>Começa<br><em>no pão.</em></h1></div>
-<div><small>A salada</small><h1>Tomate<br><em>e milho.</em></h1></div>
-<div><small>Na chapa</small><h1>Entra<br><em>a carne.</em></h1></div>
-<div><small>Por cima</small><h1>Ovo no<br><em>ponto.</em></h1></div>
-<div><small>Em dobro</small><h1>Dupla de<br><em>bacon.</em></h1></div>
-<div><small>O arremate</small><h1>Pão com<br><em>gergelim.</em></h1></div>
+<div><small>A salada</small><h2 class="camada">Tomate<br><em>e milho.</em></h2></div>
+<div><small>Na chapa</small><h2 class="camada">Entra<br><em>a carne.</em></h2></div>
+<div><small>Por cima</small><h2 class="camada">Ovo no<br><em>ponto.</em></h2></div>
+<div><small>Em dobro</small><h2 class="camada">Dupla de<br><em>bacon.</em></h2></div>
+<div><small>O arremate</small><h2 class="camada">Pão com<br><em>gergelim.</em></h2></div>
 </article>
 <p class="end">Abre <em>a boca.</em></p>
 <footer><button>Role para montar</button><span class="chapter">Camada por camada</span><strong>01 / 06</strong></footer>
@@ -49,10 +63,13 @@
   <img class="contact-facade" src="gorduchinhos-fachada-final.webp" width="1670" height="942" loading="lazy" decoding="async" alt="Fachada da Gorduchinhos Sanduicheria">
   <div class="contact-info">
     <h2 id="visit-title">Venha nos visitar</h2>
-    <h3>Entrega ou retirada</h3>
-    <p>Confirme o endereço de retirada, os horários e a taxa de entrega com a equipe.</p>
+    <address class="contact-details">
+      <p><b>Endereço</b>Av. Pará, 1452, Centro<br>Iporá – GO, 76200-000</p>
+      <p><b>Horário</b>Todos os dias, das 19h às 3h</p>
+      <p><b>Entrega</b>Em toda a cidade de Iporá. A taxa é confirmada pelo WhatsApp.</p>
+    </address>
     <div class="contact-actions">
-      <a class="location" target="_blank" rel="noopener">Consultar localização ↗</a>
+      <a class="location" href="https://www.google.com/maps/search/?api=1&amp;query=Gorduchinho%27s%20Sanduicheria%2C%20Av.%20Par%C3%A1%2C%201452%2C%20Centro%2C%20Ipor%C3%A1%20-%20GO" target="_blank" rel="noopener">Ver no Google Maps ↗</a>
       <a class="contact-whatsapp" target="_blank" rel="noopener">WhatsApp ↗</a>
     </div>
   </div>
