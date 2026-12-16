@@ -1,10 +1,31 @@
 ﻿gsap.registerPlugin(ScrollTrigger)
 const $=s=>document.querySelector(s)
 const nav=$('.dock')
+const navLinks=[...nav.querySelectorAll('.nav-links a')]
+const sections=[
+ [$('#inicio'),'#inicio'], [$('#vitrine'),'#cardapio'], [$('#barca'),'#barca'],
+ [$('#acompanhamentos'),'#cardapio'], [$('#cardapio'),'#cardapio'], [$('#loja'),'#loja']
+]
+let stops=[],activeLink,navHeight,pageEnd
 function navigation(){
- nav.classList.toggle('solid',scrollY>innerHeight*.6)
+ const marker=scrollY+navHeight+12
+ const current=scrollY>=pageEnd-2?'#loja':stops.findLast(stop=>stop.top<=marker)?.href || '#inicio'
+ if(current===activeLink)return
+ activeLink=current
+ for(const link of navLinks){
+  if(link.hash===current)link.setAttribute('aria-current','location')
+  else link.removeAttribute('aria-current')
+ }
 }
-navigation()
+function measureSections(){
+ navHeight=nav.offsetHeight
+ pageEnd=document.documentElement.scrollHeight-innerHeight
+ stops=sections.map(([element,href])=>({top:element.getBoundingClientRect().top+scrollY,href}))
+ navigation()
+}
+ScrollTrigger.addEventListener('refresh',measureSections)
+new ResizeObserver(measureSections).observe(document.body)
+measureSections()
 window.addEventListener('scroll',navigation,{passive:true})
 const mm=gsap.matchMedia()
 mm.add('(prefers-reduced-motion:no-preference)',()=>{

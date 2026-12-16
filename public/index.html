@@ -3,6 +3,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="logo.webp"><title>Gorduchinhos • Camada por camada</title>
+<meta name="description" content="Gorduchinhos Sanduicheria em Iporá (GO). Sanduíches, batatas, barca, bebidas e sobremesas. Monte seu pedido no site e envie pelo WhatsApp. Todos os dias, das 19h às 3h.">
+<meta name="theme-color" content="#080706">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Gorduchinhos Sanduicheria">
+<meta property="og:title" content="Gorduchinhos Sanduicheria • Iporá">
+<meta property="og:description" content="Sanduíches montados camada por camada. Peça pelo site e receba em casa ou retire no balcão.">
+<meta property="og:url" content="https://gorduchinhos.vercel.app/">
+<meta property="og:image" content="https://gorduchinhos.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fachada da Gorduchinhos Sanduicheria à noite">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Gorduchinhos Sanduicheria","image":"https://gorduchinhos.vercel.app/og-image.jpg","url":"https://gorduchinhos.vercel.app/","telephone":"+55 64 99334-8307","servesCuisine":["Sanduíches","Lanches"],"priceRange":"R$ 20–40","address":{"@type":"PostalAddress","streetAddress":"Av. Pará, 1452","addressLocality":"Iporá","addressRegion":"GO","postalCode":"76200-000","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-16.4362487,"longitude":-51.1122964},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"19:00","closes":"03:00"}],"hasMenu":"https://gorduchinhos.vercel.app/#cardapio","sameAs":["https://www.instagram.com/gorduchinhos_sanduicheria/"]}</script>
+<link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 <script src="vendor/gsap.js" defer></script>
 <script src="vendor/ScrollTrigger.js" defer></script>
@@ -15,21 +31,27 @@
 <canvas aria-hidden="true"></canvas>
 </div>
 <article>
-<div><small>A base</small><h1>Começa<br><em>no pão.</em></h1></div>
-<div><small>A salada</small><h1>Tomate<br><em>e milho.</em></h1></div>
-<div><small>Na chapa</small><h1>Entra<br><em>a carne.</em></h1></div>
-<div><small>Por cima</small><h1>Ovo no<br><em>ponto.</em></h1></div>
-<div><small>Em dobro</small><h1>Dupla de<br><em>bacon.</em></h1></div>
-<div><small>O arremate</small><h1>Pão com<br><em>gergelim.</em></h1></div>
+<div><h1>Começa<br><em>no pão.</em></h1></div>
+<div><h1>Tomate<br><em>e milho.</em></h1></div>
+<div><h1>Entra<br><em>a carne.</em></h1></div>
+<div><h1>Ovo no<br><em>ponto.</em></h1></div>
+<div><h1>Dupla de<br><em>bacon.</em></h1></div>
+<div><h1>Pão com<br><em>gergelim.</em></h1></div>
 </article>
 <p class="end">Abre <em>a boca.</em></p>
-<footer><button>Role para montar</button><span class="chapter">Camada por camada</span><strong>01 / 06</strong></footer>
+<footer><button>Role para montar</button></footer>
 </section>
 </main>
-<nav class="dock" aria-label="Pedidos">
-<a class="logo" href="#inicio"><img src="logo.webp" alt="Gorduchinhos"></a>
-<a href="#vitrine">Vitrine</a><a class="barcalink" href="#barca">Barca</a><a href="#cardapio">Cardápio <span>rápido</span></a>
-<button data-cart aria-haspopup="dialog"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M1 3h3l3.3 13h12M5 6h17l-2.8 7H7"/><circle cx="9" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/></svg>Carrinho <b class="count">0</b></button></nav>
+<nav class="dock" aria-label="Navegação principal">
+  <a class="logo" href="#inicio" aria-label="Gorduchinhos — início"><img src="logo.webp" alt="Gorduchinhos"></a>
+  <div class="nav-links">
+    <a href="#inicio" aria-current="location">Início</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#barca">Combos</a>
+    <a href="#loja">Nossa loja</a>
+  </div>
+  <button class="cart-link" type="button" data-cart aria-haspopup="dialog" aria-controls="drawer"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M1 3h3l3.3 13h12M5 6h17l-2.8 7H7"/><circle cx="9" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/></svg><span>Meu carrinho</span><b class="count">0</b></button>
+</nav>
 <div id="vitrine" class="shop">
 <div class="kicker">A vitrine</div>
 <div class="stage" tabindex="0" role="region" aria-label="Vitrine de sanduíches. Use as setas para navegar.">
@@ -45,16 +67,31 @@
 <div class="combo torn" id="barca"><img src="food/catalog/combos-barca.webp" alt="Barca com dois lanches e duas porções de batata"><div class="comboCopy"><div class="kicker">Para dividir</div><h2>Barca</h2><p id="comboDesc"></p><button class="cta" id="comboBuy"></button><div class="garnish" aria-hidden="true"></div></div></div>
 <div class="torn feature" id="acompanhamentos"></div><div class="torn feature" id="bebidas"></div><div class="torn feature" id="sobremesas"></div><div id="cardapio" class="torn"><div class="directory"><div class="kicker">Pedido rápido</div><h2>Cardápio</h2>
 <div class="filters" role="group" aria-label="Categorias"></div></div><div id="items"></div></div>
-<div class="contact" role="contentinfo" aria-labelledby="visit-title">
+<div id="loja" class="contact" role="contentinfo" aria-labelledby="visit-title">
   <img class="contact-facade" src="gorduchinhos-fachada-final.webp" width="1670" height="942" loading="lazy" decoding="async" alt="Fachada da Gorduchinhos Sanduicheria">
   <div class="contact-info">
     <h2 id="visit-title">Venha nos visitar</h2>
-    <h3>Entrega ou retirada</h3>
-    <p>Confirme o endereço de retirada, os horários e a taxa de entrega com a equipe.</p>
-    <div class="contact-actions">
-      <a class="location" target="_blank" rel="noopener">Consultar localização ↗</a>
-      <a class="contact-whatsapp" target="_blank" rel="noopener">WhatsApp ↗</a>
+    <div class="store-facts">
+      <div>
+        <h3>Endereço</h3>
+        <address>Av. Pará, 1452<br>Iporá – GO, 76200-000</address>
+      </div>
+      <div>
+        <h3>Horário</h3>
+        <p>Todos os dias, das 19h às 3h</p>
+        <p class="status" hidden></p>
+      </div>
+      <div>
+        <h3>Entrega ou retirada</h3>
+        <p>Entregamos em Iporá com taxa de R$&nbsp;5,00. Se preferir, retire no balcão.</p>
+      </div>
     </div>
+    <div class="contact-actions">
+      <a class="location" href="https://www.google.com/maps/search/?api=1&amp;query=Gorduchinhos+Sanduicheria+Av.+Par%C3%A1+1452+Ipor%C3%A1+GO" target="_blank" rel="noopener">Como chegar ↗</a>
+      <a class="contact-whatsapp" target="_blank" rel="noopener">WhatsApp ↗</a>
+      <a class="contact-instagram" href="https://www.instagram.com/gorduchinhos_sanduicheria/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+    <iframe class="contact-map" title="Mapa: Gorduchinhos Sanduicheria, Av. Pará, 1452, Iporá" src="https://www.google.com/maps?q=-16.4362487,-51.1122964&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
   <div class="contact-credit">
     <span>Desenvolvido por ÊxudusTech — Tecnologia e Inovação</span>

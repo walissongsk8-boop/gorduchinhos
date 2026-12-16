@@ -1,5 +1,5 @@
-import {startPanels} from './panels.js'
-﻿import {productPhoto,menu,meats,extras,groups,money,amount,total,contact} from './menu.js'
+﻿import {startPanels} from './panels.js'
+﻿import {productPhoto,menu,meats,extras,groups,money,amount,total,contact,deliveryFee,store} from './menu.js'
 const $=s=>document.querySelector(s)
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 const wrap=gsap.utils.wrap(0,12)
@@ -98,12 +98,22 @@ protein.onchange=price
 $('#custom').onclick=()=>customize(index,menu[index].options?+protein.value:0)
 window.addEventListener('resize',()=>{if(!locked){position();display()}})
 position();display()
+document.fonts.ready.then(display)
 $('#comboDesc').textContent=menu[12].desc
 $('#comboBuy').textContent='Pedir barca · '+money(menu[12].prices[0])
 $('#comboBuy').onclick=()=>quickAdd(12)
 
 
-$('.location').href=contact+encodeURIComponent('Olá! Qual o endereço para retirada e o horário de atendimento?')
+// Aberto agora? Usa o horário de Iporá (Brasília), qualquer que seja o fuso do visitante.
+function storeStatus(){
+ const hour=+new Intl.DateTimeFormat('pt-BR',{hour:'numeric',hourCycle:'h23',timeZone:'America/Sao_Paulo'}).format(new Date())
+ const open=hour>=store.opens||hour<store.closes
+ const el=$('.status')
+ el.hidden=false
+ el.dataset.open=open
+ el.textContent=open?'Aberto agora · fecha às '+store.closes+'h':'Fechado agora · abre às '+store.opens+'h'
+}
+storeStatus();setInterval(storeStatus,60000)
 $('.contact-whatsapp').href=contact+encodeURIComponent('Olá, Gorduchinhos! Gostaria de falar com a loja.')
 groups.forEach((name,i)=>{
  const b=document.createElement('button')
@@ -192,7 +202,7 @@ function customize(id,option=0){
  }
 }
 function description(l){
- return [menu[l.id].options?.[l.option],...l.adds.map(a=>' + '+a),l.note?'Obs. '+l.note:''].filter(Boolean).join(' · ')
+ return [menu[l.id].options?.[l.option],...l.adds.map(a=>'+ '+a),l.note?'Obs.: '+l.note:''].filter(Boolean).join(' · ')
 }
 function basket(){
  open('Meu carrinho','<div id="lines"></div>')
@@ -214,28 +224,105 @@ function basket(){
  $('#continue').onclick=()=>{drawer.close();$('#cardapio').scrollIntoView()}
 }
 let draft={}
+const pixKey='pix@exemplo.invalid'
+const cents=value=>Math.round(value*100)/100
+// Aceita "100", "100,00", "R$ 1.000,50"...
+function parseMoney(text){
+ let clean=String(text).replace(/[^\d,.]/g,'')
+ if(clean.includes(','))clean=clean.replace(/\./g,'').replace(',','.')
+ const value=parseFloat(clean)
+ return Number.isFinite(value)?value:NaN
+}
 function checkout(){
- open('Finalizar pedido',notice()+'<form id="order"><label>Seu nome<input required maxlength="65" name="nome" autocomplete="name"></label><label>Como receber<select name="modo"><option>Entrega</option><option>Retirada</option></select></label><fieldset><label>Rua e número<input name="rua" required maxlength="110" autocomplete="street-address"></label><label>Bairro e cidade<input name="bairro" required maxlength="90"></label><label>Complemento ou referência<input maxlength="100" name="ref"></label></fieldset><p id="fee"></p><label>Pagamento<select name="pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></label><div id="pix"><b>Pix · Demonstração</b><h3>'+subtotal()+'</h3>Chave de exemplo · pix@exemplo.invalid<p>Sem cobrança. Aguarde a confirmação do valor e a chave oficial da loja pelo WhatsApp.</p></div><h3 class="between">Itens <span>'+subtotal()+'</span></h3><p>O WhatsApp abrirá com o resumo para você conferir e enviar. A loja confirma o pedido e a forma de pagamento.</p><button class="cta full">Abrir resumo no WhatsApp ↗</button><button type="button" class="full" id="back">Voltar ao carrinho</button></form>')
+ open('Finalizar pedido',notice()+'<form id="order">'+
+ '<label>Seu nome<input required maxlength="65" name="nome" autocomplete="name"></label>'+
+ '<label>Como receber<select name="modo"><option>Entrega</option><option>Retirada</option></select></label>'+
+ '<fieldset id="address"><label>Rua e número<input name="rua" required maxlength="110" autocomplete="street-address"></label><label>Bairro<input name="bairro" required maxlength="90"></label><label>Complemento ou referência<input maxlength="100" name="ref"></label></fieldset>'+
+ '<p id="fee"></p>'+
+ '<label>Pagamento<select name="pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></label>'+
+ '<div id="pix" class="pay"><b>Pix · Demonstração</b><h3 id="pixTotal"></h3>Chave de exemplo · '+pixKey+'<br><button type="button" id="copyPix">Copiar chave</button><p>Sem cobrança. Aguarde a confirmação do valor e a chave oficial da loja pelo WhatsApp.</p><label class="extra"><input type="checkbox" name="pago">Já fiz o Pix e vou enviar o comprovante</label></div>'+
+ '<div id="cash" class="pay"><label>Precisa de troco?<select name="troco"><option value="nao">Não, vou pagar o valor certo</option><option value="sim">Sim, preciso de troco</option></select></label><label id="changeFor">Troco para quanto?<input name="trocoPara" inputmode="decimal" maxlength="12" placeholder="Ex.: 100,00"></label></div>'+
+ '<div id="card" class="pay"><label>Tipo de cartão<select name="cartao"><option>Crédito</option><option>Débito</option></select></label><p id="cardNote"></p></div>'+
+ '<div class="totals"><p>Itens <span id="tItems"></span></p><p id="tFeeRow">Taxa de entrega <span id="tFee"></span></p><h3 class="between">Total <span id="tTotal"></span></h3></div>'+
+ '<p>O WhatsApp abrirá com o resumo do pedido para você conferir e enviar. A loja confirma o pedido e o horário.</p>'+
+ '<button class="cta full">Enviar pedido pelo WhatsApp ↗</button><button type="button" class="full" id="back">Voltar ao carrinho</button></form>')
  const form=$('#order'),fields=form.elements
- for(const [k,v] of Object.entries(draft))fields[k].value=v
+ for(const el of fields){
+  if(!el.name||!(el.name in draft))continue
+  if(el.type==='checkbox')el.checked=!!draft[el.name]
+  else el.value=draft[el.name]
+ }
+ const delivery=()=>fields.modo.value==='Entrega'
+ const fee=()=>delivery()?deliveryFee:0
+ const grand=()=>cents(total(cart)+fee())
+ const grandText=()=>cart.some(l=>amount(l)!==null)?money(grand())+(pendingPrice()?' + itens a consultar':''):'A consultar'
  function sync(){
-  const delivery=fields.modo.value==='Entrega'
-  $('fieldset').disabled=$('fieldset').hidden=!delivery
-  $('#fee').textContent=delivery?'Taxa de entrega a consultar. O subtotal inclui apenas os itens.':'Confirme o endereço e horário de retirada com a loja.'
-  $('#pix').hidden=fields.pagamento.value!=='Pix'
+  const box=$('#address')
+  box.disabled=box.hidden=!delivery()
+  const pay=fields.pagamento.value
+  $('#pix').hidden=pay!=='Pix'
+  $('#cash').hidden=pay!=='Dinheiro'
+  $('#card').hidden=pay!=='Cartão'
+  const needChange=pay==='Dinheiro'&&fields.troco.value==='sim'
+  $('#changeFor').hidden=!needChange
+  fields.trocoPara.disabled=!needChange
+  fields.trocoPara.required=needChange
+  $('#fee').textContent=delivery()?'Taxa de entrega em Iporá: '+money(deliveryFee)+'.':'Retirada no balcão: '+store.street+', Iporá. Sem taxa de entrega.'
+  $('#cardNote').textContent=delivery()?'O entregador leva a maquininha.':'Pague no balcão, na retirada.'
+  $('#tItems').textContent=subtotal()
+  $('#tFee').textContent=money(fee())
+  $('#tFeeRow').hidden=!delivery()
+  $('#tTotal').textContent=$('#pixTotal').textContent=grandText()
   draft=Object.fromEntries(new FormData(form))
+  draft.pago=fields.pago.checked
  }
  form.oninput=sync;sync()
+ fields.trocoPara.addEventListener('input',()=>fields.trocoPara.setCustomValidity(''))
+ $('#copyPix').onclick=e=>{
+  navigator.clipboard?.writeText(pixKey).then(()=>e.target.textContent='Chave copiada ✓',()=>{})
+ }
  $('#back').onclick=basket
  form.onsubmit=e=>{
   e.preventDefault();sync()
   for(const el of form.querySelectorAll('input[required]:enabled'))if(!el.value.trim()){el.value='';el.reportValidity();return}
-  const text=['Olá, Gorduchinhos! Meu nome é '+draft.nome+'.','Meu pedido:',...cart.map(l=>l.qty+'x '+menu[l.id].name+' '+description(l)+' — '+cost(l)),'Subtotal: '+subtotal()+(pendingPrice()?' (sobremesas a consultar, confirmar valor e disponibilidade)':''),draft.modo+(draft.modo==='Entrega'?' — '+[draft.rua,draft.bairro,draft.ref].filter(Boolean).join(', ')+'. Qual é a taxa?':' — Podem confirmar o endereço?'),'Pagamento: '+draft.pagamento+(draft.pagamento==='Pix'?' (aguardo a chave e o valor final)':'')].join('\n')
+  const due=grand()
+  let change
+  if(!fields.trocoPara.disabled){
+   change=parseMoney(fields.trocoPara.value)
+   if(!(change>due)){
+    fields.trocoPara.setCustomValidity('Informe um valor maior que o total de '+money(due)+'.')
+    fields.trocoPara.reportValidity();return
+   }
+  }
+  const items=cart.map(l=>{
+   const detail=description(l)
+   return '• '+l.qty+'x '+menu[l.id].name+(detail?' ('+detail+')':'')+' — '+cost(l)
+  })
+  let payment
+  if(draft.pagamento==='Pix')payment=draft.pago?'Pix — pagamento já realizado. Envio o comprovante nesta conversa.':'Pix — vou pagar quando a loja confirmar o pedido.'
+  else if(draft.pagamento==='Dinheiro')payment=change?'Dinheiro — troco para '+money(change)+' (troco de '+money(cents(change-due))+').':'Dinheiro — não preciso de troco.'
+  else payment='Cartão de '+draft.cartao.toLowerCase()+(delivery()?' — levar a maquininha.':' — pago na retirada.')
+  const text=[
+   '*Novo pedido — Gorduchinhos*',
+   'Cliente: '+draft.nome.trim(),
+   '',
+   '*Itens*',
+   ...items,
+   '',
+   'Subtotal: '+subtotal(),
+   ...(delivery()?['Taxa de entrega: '+money(deliveryFee)]:[]),
+   '*Total: '+grandText()+'*',
+   '',
+   ...(delivery()
+    ?['*Entrega*','Endereço: '+draft.rua.trim()+' — '+draft.bairro.trim(),...(draft.ref?.trim()?['Referência: '+draft.ref.trim()]:[])]
+    :['*Retirada no balcão*',store.street+' — Iporá']),
+   '',
+   '*Pagamento*',
+   payment
+  ].join('\n')
   window.open(contact+encodeURIComponent(text),'_blank','noopener,noreferrer')
  }
 }
-
-
 
 
 startPanels(quickAdd,customize)

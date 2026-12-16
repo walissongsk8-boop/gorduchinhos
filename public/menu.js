@@ -28,9 +28,9 @@ add(3,'Batata com bacon',18,'batata')
 // Keep the existing IDs for saved carts.
 add(5,'Cremes',16,'creme','',flavors)
 add(5,'Milk-shake Ovomaltine',23,'catalog/ovomaltine')
-add(5,'Casquinha',null,'catalog/casquinha','Sorvete na casquinha com canudo de biscoito.')
-add(5,'Cone',null,'catalog/cone','Sorvete no cone com cobertura.')
-add(5,'Taça de sorvete',null,'catalog/taca','Sorvete na taça com cobertura e canudo de biscoito.')
+add(5,'Casquinha',6,'catalog/casquinha','Sorvete na casquinha com canudo de biscoito.')
+add(5,'Cone',8,'catalog/cone','Sorvete no cone com cobertura.')
+add(5,'Taça de sorvete',15,'catalog/taca','Sorvete na taça com cobertura e canudo de biscoito.')
 export const money=value=>value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 export function unit(line){
  const p=menu[line.id]
@@ -40,6 +40,9 @@ export function unit(line){
 export const amount=line=>unit(line)===null?null:Math.round(unit(line)*100)*line.qty/100
 export const total=cart=>cart.reduce((sum,line)=>sum+Math.round((amount(line)??0)*100),0)/100
 export const contact='https://wa.me/5564993348307?text='
+// Valores de demonstração: confirmar com a loja antes de publicar.
+export const deliveryFee=5
+export const store={street:'Av. Pará, 1452',city:'Iporá – GO, 76200-000',opens:19,closes:3}
 
 
 // IDs 12–26 follow the existing menu. The two bacon filenames in the ZIP are reversed.
