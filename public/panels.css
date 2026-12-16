@@ -172,3 +172,34 @@
 @media (prefers-reduced-motion: reduce) {
   .swap button, .flavors button { transition: none; }
 }
+
+/* Batatas: fumaça subindo da porção (só transform/opacity, sem filtro). */
+.steam{position:absolute;left:36%;top:6%;width:42%;height:46%;pointer-events:none;z-index:1}
+.steam span{position:absolute;bottom:0;width:38%;height:72%;border-radius:50%;opacity:0;
+ background:radial-gradient(ellipse at 50% 62%,rgb(255 246 230 / 42%),rgb(255 246 230 / 14%) 38%,transparent 70%)}
+.steam span:nth-child(1){left:2%}
+.steam span:nth-child(2){left:31%;animation-delay:-1.2s!important}
+.steam span:nth-child(3){left:60%;animation-delay:-2.4s!important}
+@keyframes steam{
+ 0%{opacity:0;transform:translateY(28%) scale(.7,.8)}
+ 30%{opacity:.85}
+ 100%{opacity:0;transform:translateY(-62%) scale(1.25,1.1) skewX(9deg)}
+}
+/* Sorvete: chuva de granulado e confetes ao trocar. */
+.sprinkles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sprinkles span{position:absolute;top:-6%;left:var(--x);height:100%;width:12px;transform:translateY(-10%)}
+.sprinkles i{display:block;width:6px;height:17px;border-radius:6px;background:var(--c);rotate:var(--r);box-shadow:inset -1px -2px rgb(0 0 0 / 18%)}
+.confetti{position:absolute;left:58%;top:46%;width:7px;height:16px;border-radius:6px;pointer-events:none;z-index:2}
+@keyframes fall{to{transform:translateY(106%)}}
+@keyframes sway{from{transform:translateX(-9px) rotate(-40deg)}to{transform:translateX(9px) rotate(160deg)}}
+@media(prefers-reduced-motion:no-preference){
+ .steam span{animation:steam 3.6s ease-out infinite}
+ .sprinkles span{animation:fall var(--d) linear infinite;animation-delay:var(--delay)}
+ .sprinkles i{animation:sway var(--sway) ease-in-out infinite alternate}
+ [data-still] :is(.steam span,.sprinkles span,.sprinkles i){animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){.sprinkles,.steam{display:none}}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ .steam{left:28%;top:4%;width:48%;height:44%}
+ .confetti{left:50%;top:40%}
+}
