@@ -66,11 +66,14 @@ const photos = [
 ]
 const catalog = key => 'food/catalog/'+key+'.webp'
 photos.forEach((name,i)=>menu[12+i].img=catalog(name))
+menu[27].img=catalog('sucos-abacaxi')
 
 export function productPhoto(p,option=0){
  if(p.id!==27 && p.id!==28)return p.img
  const flavor=p.options[option]
- if(!flavor || (p.id===27 && ['Acerola','Goiaba','Cupuaçu'].includes(flavor)))return p.img
+ if(!flavor)return p.img
  const slug=flavor.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
- return catalog((p.id===27?'sucos-':'cremes-')+slug)
+ // Acerola, goiaba e cupuaçu não têm foto de suco: usa a do creme do mesmo sabor.
+ const juice=p.id===27&&!['Acerola','Goiaba','Cupuaçu'].includes(flavor)
+ return catalog((juice?'sucos-':'cremes-')+slug)
 }
