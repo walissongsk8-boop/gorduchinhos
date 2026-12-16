@@ -138,11 +138,12 @@ function category(group){
 category(0)
 
 const drawer=$('#drawer'), content=$('#content')
-const key='gorduchinhos-cart-v1'
+// v2: a lista de sabores dos cremes mudou (sem laranja); carrinhos antigos apontariam para o sabor errado.
+const key='gorduchinhos-cart-v2'
 let cart=[]
 try{
  const saved=JSON.parse(localStorage.getItem(key))
- if(Array.isArray(saved)&&saved.every(l=>Number.isInteger(l.qty)&&l.qty>0&&menu[l.id]&&(Number.isFinite(amount(l))||menu[l.id].group===5)))cart=saved
+ if(Array.isArray(saved)&&saved.every(l=>Number.isInteger(l.qty)&&l.qty>0&&menu[l.id]&&(!menu[l.id].options||l.option<menu[l.id].options.length)&&(Number.isFinite(amount(l))||menu[l.id].group===5)))cart=saved
 }catch{}
 const cost=l=>amount(l)===null?'A consultar':money(amount(l))
 const pendingPrice=()=>cart.some(l=>amount(l)===null)
