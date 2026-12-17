@@ -26,11 +26,12 @@ add(3,'Batata com cheddar e bacon',20,14)
 add(3,'Batata com bacon',18,'batata')
 ;[['Refrigerante lata',7,'b0'],['Refrigerante 600 ml',8,'b1'],['Refrigerante 1 L',10,'b2'],['Refrigerante 2 L sabores',13,'b3'],['Coca 2 L',15,'b4'],['Água 500 ml sem gás',3,'b5'],['Água 500 ml com gás',4,'b6'],['Aquarius Fresh 500 ml',6,'b6'],['Antarctica',4,'b7'],['Long neck',10,'b8'],['Sucos',12,'suco']].forEach(([name,price,img],i)=>add(4,name,price,img,'',i===10?flavors:null))
 // Keep the existing IDs for saved carts.
-add(5,'Cremes',16,'creme','',flavors)
+// Não existe creme de laranja: só o suco tem esse sabor.
+add(5,'Cremes',16,'creme','',flavors.filter(f=>f!=='Laranja'))
 add(5,'Milk-shake Ovomaltine',23,'catalog/ovomaltine')
-add(5,'Casquinha',null,'catalog/casquinha','Sorvete na casquinha com canudo de biscoito.')
-add(5,'Cone',null,'catalog/cone','Sorvete no cone com cobertura.')
-add(5,'Taça de sorvete',null,'catalog/taca','Sorvete na taça com cobertura e canudo de biscoito.')
+add(5,'Casquinha',6,'catalog/casquinha','Sorvete na casquinha com canudo de biscoito.')
+add(5,'Cone',8,'catalog/cone','Sorvete no cone com cobertura.')
+add(5,'Taça de sorvete',15,'catalog/taca','Sorvete na taça com cobertura e canudo de biscoito.')
 export const money=value=>value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 export function unit(line){
  const p=menu[line.id]
@@ -40,6 +41,9 @@ export function unit(line){
 export const amount=line=>unit(line)===null?null:Math.round(unit(line)*100)*line.qty/100
 export const total=cart=>cart.reduce((sum,line)=>sum+Math.round((amount(line)??0)*100),0)/100
 export const contact='https://wa.me/5564993348307?text='
+// Valores de demonstração: confirmar com a loja antes de publicar.
+export const deliveryFee=5
+export const store={street:'Av. Pará, 1452',city:'Iporá – GO, 76200-000',opens:19,closes:3}
 
 
 // IDs 12–26 follow the existing menu. The two bacon filenames in the ZIP are reversed.
@@ -62,11 +66,14 @@ const photos = [
 ]
 const catalog = key => 'food/catalog/'+key+'.webp'
 photos.forEach((name,i)=>menu[12+i].img=catalog(name))
+menu[27].img=catalog('sucos-abacaxi')
 
 export function productPhoto(p,option=0){
  if(p.id!==27 && p.id!==28)return p.img
  const flavor=p.options[option]
- if(!flavor || (p.id===27 && ['Acerola','Goiaba','Cupuaçu'].includes(flavor)))return p.img
+ if(!flavor)return p.img
  const slug=flavor.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
- return catalog((p.id===27?'sucos-':'cremes-')+slug)
+ // Acerola, goiaba e cupuaçu não têm foto de suco: usa a do creme do mesmo sabor.
+ const juice=p.id===27&&!['Acerola','Goiaba','Cupuaçu'].includes(flavor)
+ return catalog((juice?'sucos-':'cremes-')+slug)
 }

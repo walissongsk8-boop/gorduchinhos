@@ -1,33 +1,20 @@
-// Cabeçalho: aberto/fechado, seção atual, progresso da rolagem e contador do carrinho.
+// Cabeçalho: aberto/fechado, progresso da rolagem e "pulo" do contador do carrinho.
+// A seção atual no menu é marcada por motion.js.
+import {store} from './menu.js'
 const $=s=>document.querySelector(s)
 const nav=$('.dock')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // Aberto todos os dias das 19h às 3h, no horário de Iporá (GO).
-const status=$('.status'),statusText=$('.status-text')
+const status=$('.dock-status'),statusText=status.querySelector('.status-text')
 const hourIn=()=>+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hourCycle:'h23'}).format(new Date())
 function updateStatus(){
- const h=hourIn(),open=h>=19||h<3
+ const h=hourIn(),open=h>=store.opens||h<store.closes
  status.classList.toggle('open',open)
- statusText.textContent=open?'Aberto agora · até 3h':'Fechado · abre às 19h'
- status.title=open?'Aberto agora, até as 3h':'Fechado, abre às 19h'
+ statusText.textContent=open?'Aberto agora · até '+store.closes+'h':'Fechado · abre às '+store.opens+'h'
 }
 updateStatus()
 setInterval(updateStatus,60000)
-
-// Marca no menu a seção que está no meio da tela.
-const links=[...document.querySelectorAll('.dock-links a')]
-const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean)
-const visible=new Map()
-const spy=new IntersectionObserver(entries=>{
- entries.forEach(e=>visible.set(e.target,e.isIntersecting))
- const current=sections.find(s=>visible.get(s))
- links.forEach(a=>{
-  if(current&&a.getAttribute('href')==='#'+current.id)a.setAttribute('aria-current','true')
-  else a.removeAttribute('aria-current')
- })
-},{rootMargin:'-45% 0px -50% 0px'})
-sections.forEach(s=>spy.observe(s))
 
 // Barra de progresso da rolagem.
 let ticking=false

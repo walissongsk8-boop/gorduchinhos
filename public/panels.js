@@ -51,8 +51,20 @@ function animatePanel(panel){
  Array.from(pieces.children).forEach((el,i)=>{
   float.to(el,{y:i%2?17:-19,x:i%2?-7:9,rotation:(i%2?1:-1)*22,duration:2.6+i*.28,ease:'sine.inOut'},0)
  })
- const watcher=new IntersectionObserver(([entry])=>float.paused(!entry.isIntersecting))
+ // Batata e sorvete: o produto flutua de leve enquanto a seção está na tela.
+ const lively=panel.id==='acompanhamentos'||panel.id==='sobremesas'
+ if(lively)float.to(panel.querySelector('.frame'),{y:-12,duration:3.1,ease:'sine.inOut'},0)
+ const watcher=new IntersectionObserver(([entry])=>{
+  float.paused(!entry.isIntersecting)
+  // Fumaça e granulado são CSS: o atributo pausa as animações fora da tela.
+  panel.toggleAttribute('data-still',!entry.isIntersecting)
+ })
  watcher.observe(panel)
+ if(lively){
+  // Os enfeites entram voando das laterais quando a seção aparece.
+  gsap.from(pieces.children,{scale:0,opacity:0,xPercent:i=>(i%2?1:-1)*160,yPercent:-90,
+   duration:.9,stagger:.08,ease:'back.out(1.8)',scrollTrigger:{trigger:panel,start:'top 68%',once:true}})
+ }
  const scroll={trigger:panel,start:'top bottom',end:'bottom top',scrub:.32}
  gsap.fromTo(pieces,{yPercent:9},{yPercent:-9,ease:'none',scrollTrigger:scroll})
  if(panel.id==='sobremesas'){
@@ -97,6 +109,46 @@ function build(panel,i,quickAdd,customize){
   })
   q('.details').before(strip)
  }
+ const fries=panel.id==='acompanhamentos'
+ const palette=['#ffca00','#f53e22','#fff3e6','#ff7aa8','#6fd3ff','#8be38f']
+ if(fries){
+  const steam=document.createElement('div')
+  steam.className='steam'
+  steam.setAttribute('aria-hidden','true')
+  steam.innerHTML='<span></span><span></span><span></span>'
+  q('.visual').append(steam)
+ }
+ if(desserts){
+  // Chuva de granulado: cada fio cai em CSS (só transform), com ritmo próprio.
+  const rain=document.createElement('div')
+  rain.className='sprinkles'
+  rain.setAttribute('aria-hidden','true')
+  for(let n=0;n<18;n++){
+   const lane=document.createElement('span'),bit=document.createElement('i')
+   const duration=5+(n*37%40)/10
+   lane.style.cssText='--x:'+(3+n*53%94)+'%;--d:'+duration+'s;--delay:-'+(n*1.7%duration).toFixed(1)+'s'
+   bit.style.cssText='--c:'+palette[n%palette.length]+';--r:'+(n*47%180)+'deg;--sway:'+(2+n%3)+'s'
+   lane.append(bit)
+   rain.append(lane)
+  }
+  q('.visual').prepend(rain)
+ }
+ // Explosão de confeitos ao trocar de sobremesa.
+ function burst(){
+  const layer=q('.visual'),pieces=[]
+  for(let n=0;n<14;n++){
+   const bit=document.createElement('b')
+   bit.className='confetti'
+   bit.style.background=palette[n%palette.length]
+   layer.append(bit)
+   pieces.push(bit)
+  }
+  gsap.fromTo(pieces,{x:0,y:0,rotation:0,opacity:1,scale:1},{
+   x:i=>Math.cos(i/14*Math.PI*2)*gsap.utils.random(90,190),
+   y:i=>Math.sin(i/14*Math.PI*2)*gsap.utils.random(70,150)+40,
+   rotation:()=>gsap.utils.random(-260,260),opacity:0,scale:.6,
+   duration:1.05,ease:'power3.out',onComplete:()=>pieces.forEach(b=>b.remove())})
+ }
  const flavor=q('select')
  let revision=0
  async function showPhoto(p,option,direction){
@@ -120,8 +172,19 @@ function build(panel,i,quickAdd,customize){
   gsap.killTweensOf(frame.children)
   frame.replaceChildren(prior,photo)
   gsap.to(prior,{opacity:0,scale:.92,duration:.28,onComplete:()=>prior.remove()})
-  gsap.fromTo(photo,{xPercent:direction*5,scale:.87,rotation:direction*3,opacity:0},
-   {opacity:1,xPercent:0,scale:1,rotation:0,duration:.55,ease:'power3.out'})
+  if(desserts){
+   // Sorvete: entra "molinho", com efeito gelatina.
+   gsap.fromTo(photo,{opacity:0},{opacity:1,duration:.25})
+   gsap.fromTo(photo,{scale:.7,y:28,rotation:direction*-5},{scale:1,y:0,rotation:0,duration:1,ease:'elastic.out(1,.55)'})
+   burst()
+  }else if(fries){
+   // Batata: cai na cena com um quique curto.
+   gsap.fromTo(photo,{opacity:0},{opacity:1,duration:.22})
+   gsap.fromTo(photo,{yPercent:-16,scale:.9,rotation:direction*7},{yPercent:0,scale:1,rotation:0,duration:.75,ease:'back.out(1.7)'})
+  }else{
+   gsap.fromTo(photo,{xPercent:direction*5,scale:.87,rotation:direction*3,opacity:0},
+    {opacity:1,xPercent:0,scale:1,rotation:0,duration:.55,ease:'power3.out'})
+  }
  }
  function render(step=0){
   current=(current+step+products.length)%products.length
@@ -147,7 +210,8 @@ function build(panel,i,quickAdd,customize){
   if(step&&!reduce.matches){
 
    gsap.fromTo(q('.details'),{x:Math.sign(step)*24,opacity:.15},{x:0,opacity:1,duration:.34,overwrite:true})
-   gsap.fromTo(parts,{xPercent:Math.sign(step)*6,opacity:0},{xPercent:0,opacity:1,duration:.62,overwrite:'auto'})
+   if(fries||desserts)gsap.fromTo(parts.children,{scale:0,opacity:0},{scale:1,opacity:1,duration:.6,stagger:.05,ease:'back.out(2.2)',overwrite:'auto'})
+   else gsap.fromTo(parts,{xPercent:Math.sign(step)*6,opacity:0},{xPercent:0,opacity:1,duration:.62,overwrite:'auto'})
   }
   const next=new Image()
   next.src=productPhoto(products[(current+1)%products.length])
