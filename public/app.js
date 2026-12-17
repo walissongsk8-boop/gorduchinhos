@@ -73,7 +73,7 @@ function paint(){
  if(mode==='mobile'){
   // Abra o enquadramento antes de as batatas alcançarem as bordas do quadro.
   // Usa scale (só composição) em vez de width, que forçaria novo layout a cada quadro.
-  const scale=(1+.74*(1-smooth(clamp((index-18)/23)))).toFixed(3)
+  const scale=(1.32+.42*(1-smooth(clamp((index-18)/23)))).toFixed(3)
   if(scale!==zoom)canvas.style.scale=zoom=scale
  }else if(zoom){canvas.style.scale='';zoom=undefined}
  ctx.drawImage(bitmap,0,0)
