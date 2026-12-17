@@ -3,7 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="logo.webp"><title>Gorduchinhos • Camada por camada</title>
-<meta name="description" content="Gorduchinhos Sanduicheria em Iporá (GO). Sanduíches, batatas, barca, bebidas e sobremesas. Monte seu pedido no site e envie pelo WhatsApp. Todos os dias, das 19h às 3h.">
+<meta name="description" content="Gorduchinhos Sanduicheria em Iporá (GO), aberta todos os dias das 19h às 3h: X-Bacon, X-Tudo, Barca para dividir, batatas, bebidas e sobremesas. Monte seu pedido no site e envie pelo WhatsApp para entrega ou retirada.">
+<link rel="canonical" href="https://gorduchinhos.vercel.app/">
 <meta name="theme-color" content="#080706">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -16,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fachada da Gorduchinhos Sanduicheria à noite">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Gorduchinhos Sanduicheria","image":"https://gorduchinhos.vercel.app/og-image.jpg","url":"https://gorduchinhos.vercel.app/","telephone":"+55 64 99334-8307","servesCuisine":["Sanduíches","Lanches"],"priceRange":"R$ 20–40","address":{"@type":"PostalAddress","streetAddress":"Av. Pará, 1452","addressLocality":"Iporá","addressRegion":"GO","postalCode":"76200-000","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-16.4362487,"longitude":-51.1122964},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"19:00","closes":"03:00"}],"hasMenu":"https://gorduchinhos.vercel.app/#cardapio","sameAs":["https://www.instagram.com/gorduchinhos_sanduicheria/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Gorduchinhos Sanduicheria","image":"https://gorduchinhos.vercel.app/og-image.jpg","url":"https://gorduchinhos.vercel.app/","telephone":"+55 64 99334-8307","servesCuisine":["Sanduíches","Lanches"],"priceRange":"R$ 20–40","address":{"@type":"PostalAddress","streetAddress":"Av. Pará, 1452, Centro","addressLocality":"Iporá","addressRegion":"GO","postalCode":"76200-000","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-16.4362487,"longitude":-51.1122964},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"19:00","closes":"03:00"}],"areaServed":"Iporá, GO","hasMenu":"https://gorduchinhos.vercel.app/#cardapio","sameAs":["https://www.instagram.com/gorduchinhos_sanduicheria/"]}</script>
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
@@ -32,11 +33,11 @@
 </div>
 <article>
 <div><h1>Começa<br><em>no pão.</em></h1></div>
-<div><h1>Tomate<br><em>e milho.</em></h1></div>
-<div><h1>Entra<br><em>a carne.</em></h1></div>
-<div><h1>Ovo no<br><em>ponto.</em></h1></div>
-<div><h1>Dupla de<br><em>bacon.</em></h1></div>
-<div><h1>Pão com<br><em>gergelim.</em></h1></div>
+<div><h2 class="camada">Tomate<br><em>e milho.</em></h2></div>
+<div><h2 class="camada">Entra<br><em>a carne.</em></h2></div>
+<div><h2 class="camada">Ovo no<br><em>ponto.</em></h2></div>
+<div><h2 class="camada">Dupla de<br><em>bacon.</em></h2></div>
+<div><h2 class="camada">Pão com<br><em>gergelim.</em></h2></div>
 </article>
 <p class="end">Abre <em>a boca.</em></p>
 <footer><button>Role para montar</button></footer>
@@ -50,7 +51,11 @@
     <a href="#barca">Combos</a>
     <a href="#loja">Nossa loja</a>
   </div>
+  <div class="dock-end">
+  <p class="dock-status"><i aria-hidden="true"></i><span class="status-text">Todos os dias, 19h às 3h</span></p>
   <button class="cart-link" type="button" data-cart aria-haspopup="dialog" aria-controls="drawer"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M1 3h3l3.3 13h12M5 6h17l-2.8 7H7"/><circle cx="9" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/></svg><span>Meu carrinho</span><b class="count">0</b></button>
+  </div>
+  <div class="dock-progress" aria-hidden="true"></div>
 </nav>
 <div id="vitrine" class="shop">
 <div class="kicker">A vitrine</div>
@@ -74,7 +79,7 @@
     <div class="store-facts">
       <div>
         <h3>Endereço</h3>
-        <address>Av. Pará, 1452<br>Iporá – GO, 76200-000</address>
+        <address>Av. Pará, 1452, Centro<br>Iporá – GO, 76200-000</address>
       </div>
       <div>
         <h3>Horário</h3>
@@ -100,6 +105,7 @@
 </div>
 <dialog id="drawer" aria-labelledby="drawerTitle"><div class="top"><h2 id="drawerTitle"></h2><button aria-label="Fechar" id="close">×</button></div><div id="content"></div></dialog>
 <script type="module" src="motion.js"></script>
+<script type="module" src="header.js"></script>
 </html>
 
 
