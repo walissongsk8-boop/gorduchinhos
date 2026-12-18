@@ -45,12 +45,13 @@
 </main>
 <nav class="dock" aria-label="Navegação principal">
   <a class="logo" href="#inicio" aria-label="Gorduchinhos — início"><img src="logo.webp" alt="Gorduchinhos"></a>
-  <div class="nav-links">
+  <div class="nav-links" id="menu-principal">
     <a href="#inicio" aria-current="location">Início</a>
     <a href="#cardapio">Cardápio</a>
     <a href="#barca">Combos</a>
     <a href="#loja">Nossa loja</a>
   </div>
+  <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
   <div class="dock-end">
   <p class="dock-status"><i aria-hidden="true"></i><span class="status-text">Todos os dias, 19h às 3h</span></p>
   <button class="cart-link" type="button" data-cart aria-haspopup="dialog" aria-controls="drawer"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M1 3h3l3.3 13h12M5 6h17l-2.8 7H7"/><circle cx="9" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/></svg><span>Meu carrinho</span><b class="count">0</b></button>

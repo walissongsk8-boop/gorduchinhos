@@ -35,3 +35,18 @@ new MutationObserver(()=>{
  last=count.textContent
  count.classList.remove('bump');void count.offsetWidth;count.classList.add('bump')
 }).observe(count,{childList:true,characterData:true,subtree:true})
+
+// Menu mobile: hambúrguer abre o painel de navegação; fecha ao escolher, tocar fora ou Esc.
+const toggle=$('.menu-toggle')
+if(toggle){
+ const links=nav.querySelector('.nav-links')
+ const setMenu=open=>{
+  nav.classList.toggle('menu-open',open)
+  toggle.setAttribute('aria-expanded',open)
+  toggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu')
+ }
+ toggle.addEventListener('click',()=>setMenu(!nav.classList.contains('menu-open')))
+ links.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)})
+ document.addEventListener('click',e=>{if(nav.classList.contains('menu-open')&&!nav.contains(e.target))setMenu(false)})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('menu-open')){setMenu(false);toggle.focus()}})
+}
