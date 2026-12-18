@@ -73,7 +73,5 @@ export function productPhoto(p,option=0){
  const flavor=p.options[option]
  if(!flavor)return p.img
  const slug=flavor.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
- // Acerola, goiaba e cupuaçu não têm foto de suco: usa a do creme do mesmo sabor.
- const juice=p.id===27&&!['Acerola','Goiaba','Cupuaçu'].includes(flavor)
- return catalog((juice?'sucos-':'cremes-')+slug)
+ return catalog((p.id===27?'sucos-':'cremes-')+slug)
 }
