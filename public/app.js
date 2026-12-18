@@ -124,10 +124,13 @@ function prefetch(){
 }
 function present(p,force=false){
  if(document.hidden)return
- const {scene,local}=sample(Math.min(1,p/.93))
+ // A montagem termina aos 88% da rolagem e o quadro final fica travado:
+// os últimos quadros da sequência ainda se mexem (o pão "respira"), e sem a
+// trava esse micro-movimento vira tremida quando a rolagem desacelera no fim.
+ const {scene,local}=sample(Math.min(1,p/.88))
  const frame=frames[scene]+Math.min(frames[scene+1]-frames[scene]-1,Math.floor(local*(frames[scene+1]-frames[scene])))
- const next=p>=.93?191:frame
- state={p,scene,local,finish:smooth(clamp((p-.93)/.07))}
+ const next=p>=.88?191:frame
+ state={p,scene,local,finish:smooth(clamp((p-.88)/.12))}
  invalidate()
  const variant=innerWidth<=800?'mobile':'desktop'
  if(!force&&next===target&&variant===mode)return
@@ -168,7 +171,7 @@ function follow(t){
 }
 const trigger=ScrollTrigger.create({trigger:'main',start:'top top',end:'bottom bottom',
  onUpdate:follow,onRefresh:t=>{follow(t);present(clock.p,true)}})
-function jump(t){scrollTo(0,Math.ceil(t*.93*trigger.end))}
+function jump(t){scrollTo(0,Math.ceil(t*.88*trigger.end))}
 button.onclick=()=>{
  if(clock.p===1)document.querySelector('#vitrine').scrollIntoView()
  else if(state.scene===5)scrollTo(0,trigger.end)
