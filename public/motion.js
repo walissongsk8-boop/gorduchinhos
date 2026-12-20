@@ -35,7 +35,7 @@ mm.add('(prefers-reduced-motion:no-preference)',()=>{
  .from('.shop',{clipPath:'polygon(0 10%,100% 0,100% 100%,0 100%)',duration:.6},0)
  .from('.stage',{y:80,rotation:-3,scale:.86,opacity:.4,duration:.83},.06)
  .from('.counter',{y:36,opacity:0,duration:.36},.57)
- gsap.to('.stage',{yPercent:10,scale:.9,opacity:.28,scrollTrigger:link('#vitrine','bottom 65%','bottom top')})
+ gsap.fromTo('.stage',{yPercent:0,scale:1,opacity:1},{yPercent:10,scale:.9,opacity:.28,scrollTrigger:link('#vitrine','bottom 65%','bottom top')})
  gsap.fromTo('.combo>img',{scale:.84,yPercent:5,rotation:-2},{scale:1,yPercent:0,rotation:0,ease:'sine.inOut',scrollTrigger:link('#barca','top bottom','bottom 40%')})
  gsap.from('.comboCopy h2',{xPercent:-14,opacity:0,scrollTrigger:link('#barca','top 82%','top 22%')})
  gsap.from('.comboCopy p, #comboBuy',{y:44,opacity:.05,stagger:.13,scrollTrigger:link('#comboDesc','top 102%','top 80%')})
@@ -60,3 +60,4 @@ mm.add('(prefers-reduced-motion:no-preference)',()=>{
  return ()=>{stage.removeEventListener('pointermove',tilt);stage.removeEventListener('pointerleave',reset)}
 })
 new ResizeObserver(()=>ScrollTrigger.refresh()).observe($('#items'))
+
