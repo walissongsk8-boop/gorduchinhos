@@ -24,7 +24,9 @@ add(3,'Batata simples',15,12)
 add(3,'Batata com cheddar',18,13)
 add(3,'Batata com cheddar e bacon',20,14)
 add(3,'Batata com bacon',18,'batata')
-;[['Refrigerante lata',7,'b0'],['Refrigerante 600 ml',8,'b1'],['Refrigerante 1 L',10,'b2'],['Refrigerante 2 L sabores',13,'b3'],['Coca 2 L',15,'b4'],['Água 500 ml sem gás',3,'b5'],['Água 500 ml com gás',4,'b6'],['Aquarius Fresh 500 ml',6,'b6'],['Antarctica',4,'b7'],['Long neck',10,'b8'],['Sucos',12,'suco']].forEach(([name,price,img],i)=>add(4,name,price,img,'',i===10?flavors:null))
+// Bebidas organizadas por tipo: cada item carrega a sua subseção (sub) e o cardápio exibe os grupos nesta ordem.
+export const drinkSubs=['Águas','Refrigerantes lata','Refrigerantes garrafa','Sucos','Cervejas']
+;[['Refrigerante lata',7,'b0','Refrigerantes lata'],['Refrigerante 600 ml',8,'b1','Refrigerantes garrafa'],['Refrigerante 1 L',10,'b2','Refrigerantes garrafa'],['Refrigerante 2 L sabores',13,'b3','Refrigerantes garrafa'],['Coca 2 L',15,'b4','Refrigerantes garrafa'],['Água 500 ml sem gás',3,'b5','Águas'],['Água 500 ml com gás',4,'b6','Águas'],['Aquarius Fresh 500 ml',6,'b6','Águas'],['Antarctica',4,'b7','Cervejas'],['Long neck',10,'b8','Cervejas'],['Sucos',12,'suco','Sucos']].forEach(([name,price,img,sub],i)=>{add(4,name,price,img,'',i===10?flavors:null);menu[menu.length-1].sub=sub})
 // Keep the existing IDs for saved carts.
 // Não existe creme de laranja: só o suco tem esse sabor.
 add(5,'Cremes',16,'creme','',flavors.filter(f=>f!=='Laranja'))
