@@ -1,5 +1,5 @@
 ﻿import {startPanels} from './panels.js'
-﻿import {productPhoto,menu,meats,extras,groups,money,amount,total,contact,deliveryFee,store} from './menu.js'
+﻿import {productPhoto,menu,meats,extras,groups,money,amount,total,contact,deliveryFee,store,drinkSubs} from './menu.js'
 const $=s=>document.querySelector(s)
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 const wrap=gsap.utils.wrap(0,12)
@@ -125,7 +125,11 @@ const imageOf=(p,option)=>p.id<12?'food/s'+p.id+'.webp':productPhoto(p,option)
 function category(group){
  Array.from($('.filters').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===group))
  $('#items').replaceChildren()
- menu.filter(p=>p.group===group).forEach(p=>{
+ const items=menu.filter(p=>p.group===group)
+ if(group===4)items.sort((a,b)=>drinkSubs.indexOf(a.sub)-drinkSubs.indexOf(b.sub))
+ let currentSub=null
+ items.forEach(p=>{
+  if(group===4&&p.sub!==currentSub){currentSub=p.sub;const h=document.createElement('h3');h.className='subhead';h.textContent=currentSub;$('#items').append(h)}
   const row=document.createElement('button')
   row.className='row'
   row.style.setProperty('--i',p.id%8)
