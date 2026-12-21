@@ -49,11 +49,12 @@ export const store={street:'Av. Pará, 1452',city:'Iporá – GO, 76200-000',ope
 
 
 // IDs 12–26 follow the existing menu. The two bacon filenames in the ZIP are reversed.
+// Nenhuma foto do ZIP tinha cheddar com bacon: batatas-cheddar-e-bacon é montada (cheddar + bacon).
 const photos = [
   "combos-barca",
   "batatas-tradicional",
   "batatas-cheddar",
-  "batatas-bacon",
+  "batatas-cheddar-e-bacon",
   "batatas-cheddar-bacon",
   "refrigerantes-coca-lata",
   "refrigerantes-guarana-garrafa-b",
