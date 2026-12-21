@@ -360,7 +360,11 @@ footer{bottom:0}
     padding: 0 18px;
     font-size: 15px;
     animation: none;
+    /* Painel fechado é invisível, mas a regra geral .nav-links a{pointer-events:auto}
+       mantinha os links tocáveis por cima da página. Fechado, link não recebe toque. */
+    pointer-events: none;
   }
+  .dock.menu-open .nav-links a { pointer-events: auto; }
 }
 /* Paisagem baixa: volta a navegação em linha, sem hambúrguer. */
 @media (max-height: 500px) and (orientation: landscape) {
@@ -375,5 +379,5 @@ footer{bottom:0}
     translate: none;
     pointer-events: auto;
   }
-  .nav-links a { min-height: 40px; font-size: inherit; }
+  .nav-links a { min-height: 40px; font-size: inherit; pointer-events: auto; }
 }
