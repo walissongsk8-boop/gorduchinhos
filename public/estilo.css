@@ -139,7 +139,7 @@ em{font:italic 500 .83em/1.11 var(--script);letter-spacing:-.035em;text-transfor
 .dock-status.open { color: var(--paper); }
 .dock-status.open i { background: #3ddc6f; box-shadow: 0 0 0 0 #3ddc6f99; }
 .dock-progress {
-  position: fixed; left: 0; top: 0; width: 100%; height: 3px;
+  position: fixed; left: 0; top: 0; width: 100%; height: 3px; pointer-events: none;
   background: linear-gradient(90deg, var(--red), var(--gold));
   transform-origin: left; transform: scaleX(var(--progress, 0));
 }
@@ -351,16 +351,21 @@ footer{bottom:0}
     opacity: 0;
     translate: 0 -10px;
     pointer-events: none;
-    transition: opacity .22s ease, translate .22s ease;
+    visibility: hidden;
+    transition: opacity .22s ease, translate .22s ease, visibility 0s .22s;
   }
-  .dock.menu-open .nav-links { opacity: 1; translate: 0 0; pointer-events: auto; }
+  .dock.menu-open .nav-links { opacity: 1; translate: 0 0; pointer-events: auto; visibility: visible; transition: opacity .22s ease, translate .22s ease, visibility 0s 0s; }
   .nav-links a {
     justify-content: center;
     min-height: 50px;
     padding: 0 18px;
     font-size: 15px;
     animation: none;
+    /* Painel fechado é invisível, mas a regra geral .nav-links a{pointer-events:auto}
+       mantinha os links tocáveis por cima da página. Fechado, link não recebe toque. */
+    pointer-events: none;
   }
+  .dock.menu-open .nav-links a { pointer-events: auto; }
 }
 /* Paisagem baixa: volta a navegação em linha, sem hambúrguer. */
 @media (max-height: 500px) and (orientation: landscape) {
@@ -374,6 +379,7 @@ footer{bottom:0}
     opacity: 1;
     translate: none;
     pointer-events: auto;
+    visibility: visible;
   }
-  .nav-links a { min-height: 40px; font-size: inherit; }
+  .nav-links a { min-height: 40px; font-size: inherit; pointer-events: auto; }
 }
