@@ -172,7 +172,7 @@ em{font:italic 500 .83em/1.11 var(--script);letter-spacing:-.035em;text-transfor
 }
 main{height:1100vh;height:calc(1000svh + 100dvh)}
 section{height:100vh;height:100dvh;overflow:hidden;position:sticky;top:0;--finish:0}
-.film{width:min(78vw,134vh);aspect-ratio:16/9;position:absolute;left:calc(61% - 11% * var(--finish));top:51%;translate:-50% -50%;mask-image:linear-gradient(90deg,transparent,#000 9% 97%,transparent),linear-gradient(transparent,#000 9% 84%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;will-change:transform}
+.film{width:min(78vw,134vh);aspect-ratio:16/9;position:absolute;left:calc(61% - 11% * var(--finish));top:51%;translate:-50% -50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9% 97%,transparent),linear-gradient(transparent,#000 9% 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9% 97%,transparent),linear-gradient(transparent,#000 9% 84%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;will-change:transform}
 canvas,picture,picture img{width:100%;height:100%;position:absolute;inset:0}
 article{position:absolute;left:var(--pad);top:46%;display:grid;transform:translateY(-50%);opacity:calc(1 - var(--finish) * 2)}
 article div{grid-area:1/1;opacity:0}
@@ -186,7 +186,7 @@ footer button:before{content:"↓";color:var(--gold);display:grid;place-items:ce
 @media(max-aspect-ratio:11/10){
 article{top:32%;width:100%;left:0;text-align:center}
 article :is(h1,h2){font-size:min(17.4vw,9.7vh)}
-.film{width:min(100vw,74vh);left:50%;top:calc(64% - 3% * var(--finish));mask-image:linear-gradient(transparent,#000 9% 84%,transparent)}
+.film{width:min(100vw,74vh);left:50%;top:calc(64% - 3% * var(--finish));-webkit-mask-image:linear-gradient(transparent,#000 9% 84%,transparent);mask-image:linear-gradient(transparent,#000 9% 84%,transparent)}
 .end{bottom:auto;top:25%;font-size:min(15vw,9vh);white-space:normal;text-align:center;width:95%}
 }
 @media(max-width:740px){
@@ -254,15 +254,22 @@ footer{bottom:0}
     aspect-ratio: auto;
     translate: none;
     overflow: hidden;
-    mask-image: linear-gradient(transparent, #000 10% 86%, transparent);
+    -webkit-mask-image:linear-gradient(transparent, #000 10% 86%, transparent);mask-image:linear-gradient(transparent, #000 10% 86%, transparent);
   }
+  /* A caixa do filme é mais alta que o vídeo (16:9): o quadro ocupa só a faixa do
+     meio. O degradê vai no próprio quadro, para cair na borda real da imagem. */
   #inicio .film canvas, #inicio .film picture img {
     left: 50%;
+    top: 50%;
+    bottom: auto;
     width: 100%;
-    height: 100%;
-    translate: -50% 0;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    translate: -50% -50%;
     scale: 1.74;
     object-fit: contain;
+    -webkit-mask-image: linear-gradient(transparent, #000 16% 84%, transparent);
+    mask-image: linear-gradient(transparent, #000 16% 84%, transparent);
   }
   #inicio canvas:not([data-frame]) { visibility: hidden; }
   #inicio footer {
@@ -280,7 +287,7 @@ footer{bottom:0}
     width: 66%;
     height: 65dvh;
     aspect-ratio: auto;
-    mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 8% 92%, transparent);mask-image:linear-gradient(90deg, transparent, #000 8% 92%, transparent);
   }
   #inicio .film canvas, #inicio .film picture img { object-fit: contain; }
   #inicio article, #inicio .end {
