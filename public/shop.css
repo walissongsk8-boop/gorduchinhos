@@ -36,7 +36,7 @@ option{background:var(--paper);color:#140f08}
 /* Barca */
 .combo{isolation:isolate;min-height:100svh;display:grid;align-items:center;background:#090402}
 .combo>img{position:absolute;right:-4%;top:0;height:100%;width:81%;object-fit:cover;object-position:52% 50%;z-index:-2}
-.combo:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090402 0% 24%,#090402a8 35%,transparent 61%),linear-gradient(#0904028c,transparent 30%,transparent 75%,#09040295)}
+.combo:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#090402 0% 24%,#090402a8 35%,transparent 61%),linear-gradient(#0904028c,transparent 30%,transparent 75%,#09040295)}
 .comboCopy{padding:calc(var(--nav) + 4vh) 0 8vh var(--pad)}
 .comboCopy h2{font:800 min(18vw,29vh)/.95 var(--display);text-transform:uppercase;letter-spacing:-.025em;color:var(--gold);rotate:-3deg;transform-origin:left;margin:4vh 0 2vh -.04em}
 .comboCopy p,.dessertCopy p{max-width:min(29vw,420px);font-size:clamp(16px,1.32vw,23px);line-height:1.55;margin:24px 0}
